@@ -1,26 +1,44 @@
-# PocketAGY — Unofficial Mobile Companion PWA & Secure Remote Bridge for Google Antigravity
+# PocketAGY v6.0 — Mobile IDE Companion for Google Antigravity
 
-Control and monitor your desktop **Google Antigravity (AGY)** agents directly from **iPhone (Safari PWA)** or **Android (Chrome PWA)** over Wi-Fi or Tailscale — zero App Store wait, zero cloud middleman, 100% self-hosted on your own machine.
-
-## Key Features
-- **Installable Native-Feel Mobile PWA:** Dark obsidian UI with bottom tab bar (`Sessions`, `New Task`, `Status`) — tap *Add to Home Screen* on iOS or Android.
-- **Built on Official Documented Antigravity Interfaces:**
-  - Connects to the local `product.v1.ConversationService` (`Connect-Protocol-Version: 1`) to list active sessions (`RUNNING` / `IDLE`), inspect state, pin/star/archive, and remotely launch new tasks (`flash`, `pro`, `flash_lite`).
-  - Reads local Antigravity transcripts (`~/.gemini/antigravity/brain/<id>/.system_generated/logs/transcript.jsonl`) so you can follow tool calls and outputs live from your phone.
-- **Zero-Trust Token Pairing:** Auto-generates a cryptographic 192-bit pairing token (`hmac.compare_digest` constant-time verification) on startup — never exposes unauthenticated access.
-- **Instant Demo Mode (`--demo`):** Test the entire mobile UI in 10 seconds before pairing with your live workspace.
-
-## Quick Start
-```bash
-pip install -e .
-pytest
-pocket-agy --host 0.0.0.0 --port 8787
-# Or preview immediately with sample sessions:
-pocket-agy --demo
-```
-Open the printed `Mobile LAN URL` on your phone (over same Wi-Fi or [Tailscale](https://tailscale.com) when away from home) -> tap **Share -> Add to Home Screen**.
-
-> *Disclaimer: PocketAGY is an independent, unofficial third-party companion tool and is not affiliated with or endorsed by Google.*
+Control your desktop **Google Antigravity** agents, edit code, inspect colored Git diffs, view browser artifacts, and run terminal commands from **iPhone (Safari PWA)** or **Android (Universal Native APK)** — over **Wi-Fi, Tailscale, or 4G/5G Anywhere**.
 
 ---
-**[Download Full Source Code + Installable iOS/Android PWA + Tests ( One-Time on Gumroad) ->](https://datphantom.gumroad.com/l/pocket-agy-mobile)**
+
+## 10-Second Quickstart (Zero Config)
+
+### 1. Start on Your Mac, Windows, or Linux PC
+Run inside an Antigravity terminal (so live `ConversationService` credentials attach automatically), or double-click the launcher:
+
+- **Windows:** Double-click `Start-Windows.bat` (or run `python -m pocket_agy.cli --open-pair --tunnel`)
+- **macOS / Linux:** Run `./Start-Mac-Linux.command` (or `python3 -m pocket_agy.cli --open-pair --tunnel`)
+
+Your browser automatically opens **`http://127.0.0.1:8787/pair`** with:
+- **Offline SVG QR Code** (100% generated locally — tokens never leave your machine)
+- **Quick 6-Digit PIN** (persisted in `~/.pocket-agy/config.json`, brute-force rate-limited)
+- **1-Click Free 4G/5G HTTPS Tunnel** (automatic `cloudflared` quick tunnel or **Tailscale Funnel** auto-detection)
+
+### 2. Connect Your Phone in Seconds
+- **iPhone / iPad (iOS Safari PWA):**
+  1. Scan the QR code on `http://127.0.0.1:8787/pair` with your Camera.
+  2. Tap **Share → Add to Home Screen** for fullscreen standalone IDE mode.
+- **Android (Native Universal APK):**
+  1. Download `dist/PocketAGY-Universal.apk` (or click **Download Android APK** right on `/pair`).
+  2. Open **PocketAGY** — it **auto-scans your Wi-Fi network** in `<2 seconds` and lists your PC!
+  3. Tap your PC card + enter your **6-digit PIN** once (or tap **1-Tap Pair Android App** on `/pair`). The app automatically learns and saves your **Wi-Fi LAN**, **Tailscale**, and **4G/5G HTTPS** routes for seamless auto-failover everywhere.
+
+---
+
+## Key Features (v6.0 Commercial Edition)
+- **Full Desktop Model Sync:** Auto-discovers all models active in your Antigravity Desktop (`Gemini 4 Neon`, `Gemini 4 Carbon`, `Gemini 4 Hydrogen`, `Gemini 3.8 Flash`, plus Auto Tiers) and matches the active session's model.
+- **5-Tab Thumb-Friendly Mobile IDE:**
+  - **Chat:** Grouped collapsible tool/thinking traces, live `update_steps` progress checklist, live focus status, clickable `file:///` workspace chips, and **`↳ Continue Context`** mode.
+  - **Files & Code Editor:** Instant fuzzy search across your entire repo, line-numbered viewer, line-wrap toggle, and direct **Edit & Save** back to your PC workspace.
+  - **Git Diff:** Branch status, modified file badges, and syntax-colored unified diffs (`+` / `-`).
+  - **Terminal:** Persistent PowerShell / Bash command runner with ANSI cleanup and preset chips.
+  - **Artifacts:** Full Markdown & screenshot viewer for Antigravity brain artifacts.
+- **100% Self-Hosted & Private:** Zero cloud middleman, constant-time HMAC token verification, and strict IP rate-limiting (5 PIN attempts / 15 min).
+
+
+## Instant Download (v6.0 Commercial Edition — Universal APK + Source)
+Get the complete self-hosted package (Start-Windows.bat, Start-Mac-Linux.command, PocketAGY-Universal.apk, full Python source & test suite):
+👉 **https://datphantom.gumroad.com/l/pocket-agy-mobile**
