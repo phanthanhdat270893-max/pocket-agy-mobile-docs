@@ -1,4 +1,10 @@
-# PocketAGY v7.0 Pro — Flagship Mobile IDE for Google Antigravity
+# PocketAGY v7.0 — Mobile IDE for Google Antigravity (Open Beta)
+
+> **🚀 Try it right now in 3 seconds (Zero Install):** [**Launch Interactive Mobile IDE Sandbox in Browser →**](https://phanthanhdat270893-max.github.io/pocket-agy-mobile-docs/demo.html)
+>
+> **📦 Free Local Wi-Fi Beta (Mac / Windows / Linux):** [**Download PocketAGY_v7_Free_WiFi_Beta.zip (Release v7.0.0-beta) →**](https://github.com/phanthanhdat270893-max/pocket-agy-mobile-docs/releases/latest)
+>
+> **💬 Tested it? Roast it or request features:** [**Open a Feedback Issue →**](https://github.com/phanthanhdat270893-max/pocket-agy-mobile-docs/issues/new?title=Beta+Feedback:)
 
 ![PocketAGY v7.0 Mobile IDE](assets/pocketagy_v7_cover_hero.png)
 
@@ -45,5 +51,14 @@ Your browser automatically opens **`http://127.0.0.1:8787/pair`** with:
 - **100% Self-Hosted & Private:** Zero cloud middleman, constant-time HMAC token verification, and strict IP rate-limiting (5 PIN attempts / 15 min).
 
 
-## Get PocketAGY v7.0 Pro (Universal Android APK + iOS PWA + Full Source)
-👉 **https://datphantom.gumroad.com/l/pocket-agy-mobile**
+## Free Beta vs Pro Edition ()
+| Capability | Free Wi-Fi Beta ($0) | Pro Anywhere Edition ($24) |
+| :--- | :---: | :---: |
+| Local Wi-Fi Mobile IDE + 10-Sec QR Pairing | ✅ | ✅ |
+| All Desktop Gemini 4 Models + @file Mentions | ✅ | ✅ |
+| Mobile Code Editor + Colored Git Diff + Commit | ✅ | ✅ |
+| **1-Click 4G/5G Anywhere HTTPS Auto-Tunnel** | — | ✅ |
+| **Native Auto-Scan Universal Android APK** | — | ✅ |
+| **Telegram Push Completion Alerts** | — | ✅ |
+
+👉 [**Upgrade to PocketAGY v7.0 Pro () on Gumroad**](https://datphantom.gumroad.com/l/pocket-agy-mobile)
