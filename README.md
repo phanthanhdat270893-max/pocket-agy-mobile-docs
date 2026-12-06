@@ -1,3 +1,9 @@
+# PocketAGY v7.0 Pro — Flagship Mobile IDE for Google Antigravity
+
+![PocketAGY v7.0 Mobile IDE](assets/pocketagy_v7_cover_hero.png)
+
+![10-Second Offline QR Pairing Hub](assets/pocketagy_v7_cover_pair.png)
+
 # PocketAGY v6.0 — Mobile IDE Companion for Google Antigravity
 
 Control your desktop **Google Antigravity** agents, edit code, inspect colored Git diffs, view browser artifacts, and run terminal commands from **iPhone (Safari PWA)** or **Android (Universal Native APK)** — over **Wi-Fi, Tailscale, or 4G/5G Anywhere**.
@@ -39,6 +45,5 @@ Your browser automatically opens **`http://127.0.0.1:8787/pair`** with:
 - **100% Self-Hosted & Private:** Zero cloud middleman, constant-time HMAC token verification, and strict IP rate-limiting (5 PIN attempts / 15 min).
 
 
-## Instant Download (v6.0 Commercial Edition — Universal APK + Source)
-Get the complete self-hosted package (Start-Windows.bat, Start-Mac-Linux.command, PocketAGY-Universal.apk, full Python source & test suite):
+## Get PocketAGY v7.0 Pro (Universal Android APK + iOS PWA + Full Source)
 👉 **https://datphantom.gumroad.com/l/pocket-agy-mobile**
