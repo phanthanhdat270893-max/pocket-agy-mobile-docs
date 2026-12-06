@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-/* Interactive In-Browser Sandbox Mock so devs can test every tab of PocketAGY v7.0 with zero install! */
+/* Interactive In-Browser Sandbox Mock so devs can test every tab of PocketAGY v7.3 with zero install! */
 localStorage.setItem('pocket_agy_token', 'live-web-sandbox');
 const _demoFiles = {
   'src/auth.py': 'from datetime import datetime, timezone\nimport hmac\n\ndef verify_jwt(token: str) -> bool:\n    # Verified constant-time token validation\n    if not token or len(token) < 16:\n        return False\n    return True\n',
@@ -109,7 +109,7 @@ window.fetch = async function(url, opts = {}) {
     _demoTurns[cid].push({
       kind: 'assistant', model: body.model || 'gemini-4-neon-high', isBackground: false,
       steps: [{ type: 'tool', name: 'run_command', summary: 'Simulated Desktop Agent execution', output: 'OK (Interactive Demo)' }],
-      text: `**[Interactive Sandbox Reply]** On your own Mac/Windows/Linux PC, this prompt executes live via \`product.v1.ConversationService\` using **${body.model}**!\n\n👉 **[Download Free Local Beta or Pro ($24) on Gumroad](https://datphantom.gumroad.com/l/pocket-agy-mobile)**`
+      text: `**[Interactive Sandbox Reply]** On your own Mac/Windows/Linux PC, this prompt executes live via \`product.v1.ConversationService\` using **${body.model}**!\n\n👉 **[Download Free Local Beta or Pro ($10/mo) on Gumroad](https://datphantom.gumroad.com/l/pocket-agy-mobile)**`
     });
     return jsonResp({ ok: true, conversation: { id: cid, title: body.prompt.slice(0, 42) } }, 201);
   }
@@ -427,7 +427,7 @@ window.EventSource = undefined;
   <div style="display:flex;gap:6px;">
     <a href="https://github.com/phanthanhdat270893-max/pocket-agy-mobile-docs/issues/new?title=Beta+Feedback:" target="_blank" style="background:rgba(255,255,255,0.14);color:#fff;padding:4px 9px;border-radius:999px;font-weight:700;text-decoration:none;white-space:nowrap;">Send Feedback</a>
     <a href="https://github.com/phanthanhdat270893-max/pocket-agy-mobile-docs/releases/latest" target="_blank" style="background:#34d399;color:#04130d;padding:4px 10px;border-radius:999px;font-weight:800;text-decoration:none;white-space:nowrap;">Free Beta ZIP</a>
-    <a href="https://datphantom.gumroad.com/l/pocket-agy-mobile" target="_blank" style="background:#60a5fa;color:#050a14;padding:4px 10px;border-radius:999px;font-weight:800;text-decoration:none;white-space:nowrap;">Get Pro ($24) &rarr;</a>
+    <a href="https://datphantom.gumroad.com/l/pocket-agy-pro" target="_blank" style="background:#60a5fa;color:#050a14;padding:4px 10px;border-radius:999px;font-weight:800;text-decoration:none;white-space:nowrap;">Go Pro ($10/mo) &rarr;</a>
   </div>
 </div>
 
@@ -1113,7 +1113,7 @@ function renderTranscriptData(data, forceScroll = false) {
   lastRenderSig = sig;
 
   const running = data.runState === 'RUN_STATE_RUNNING';
-  setConn((running ? 'Agent Running · ' : '') + routeTag() + ' · v7.0', true, running);
+  setConn((running ? 'Agent Running · ' : '') + routeTag() + ' · v7.3', true, running);
 
   /* Update Live Checklist & Focus Strip */
   const strip = document.getElementById('liveStrip');
