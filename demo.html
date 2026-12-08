@@ -1,65 +1,62 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
 <script>
-/* Interactive In-Browser Sandbox Mock so devs can test every tab of PocketAGY v7.3 with zero install! */
-localStorage.setItem('pocket_agy_token', 'live-web-sandbox');
+/* Interactive Browser Sandbox for PocketAGY v8.0 (Claude & ChatGPT Mobile Edition) */
+localStorage.setItem('pocket_agy_token', 'live-v8-sandbox');
 const _demoFiles = {
-  'src/auth.py': 'from datetime import datetime, timezone\nimport hmac\n\ndef verify_jwt(token: str) -> bool:\n    # Verified constant-time token validation\n    if not token or len(token) < 16:\n        return False\n    return True\n',
-  'src/api/routes.py': 'from fastapi import APIRouter\n\nrouter = APIRouter()\n\n@router.get("/health")\ndef health():\n    return {"ok": True, "service": "antigravity-api"}\n',
-  'tests/test_auth.py': 'from src.auth import verify_jwt\n\ndef test_valid_token():\n    assert verify_jwt("tok_live_9876543210abcdef") is True\n',
-  'README.md': '# SaaS Backend Demo\n\nTry editing any file, running terminal commands, or chatting below!\n'
+  'src/auth.py': 'from datetime import datetime, timezone\nimport hmac\n\ndef verify_jwt(token: str) -> bool:\n    if not token or len(token) < 16:\n        return False\n    return True\n',
+  'src/relay_client.py': "class CloudRelayClient:\n    '''Outbound port-443 WebSocket relay (zero Tailscale, zero IP/port).'''\n    pass\n",
+  'tests/test_auth.py': 'from src.auth import verify_jwt\n\ndef test_valid_token():\n    assert verify_jwt("tok_live_9876543210abcdef") is True\n'
 };
-let _demoDiff = '--- a/src/auth.py\n+++ b/src/auth.py\n@@ -4,4 +4,5 @@\n def verify_jwt(token: str) -> bool:\n-    return False\n+    if not token or len(token) < 16:\n+        return False\n+    return True\n';
+let _demoDiff = '--- a/src/auth.py\n+++ b/src/auth.py\n@@ -3,2 +3,4 @@\n def verify_jwt(token: str) -> bool:\n-    return False\n+    return bool(token and len(token) >= 16)\n';
 let _demoChanged = [{ status: 'M', path: 'src/auth.py' }];
-let _demoTerm = [
-  { command: 'pytest -q --tb=short', exit_code: 0, output: '3 passed in 0.21s', ts: '09:41:12' }
-];
+let _demoTerm = [{ command: 'pytest -q --tb=short', returncode: 0, output: '8 passed in 0.24s' }];
 let _demoConvos = [
   {
     id: 'demo-1',
-    title: 'Nightly Test Suite & JWT Auth Fix',
-    summary: 'Fixed token validation & verified 3/3 pytest suite.',
+    title: 'JWT Auth Refactor & Full Pytest Verification',
+    summary: 'Verified 8/8 unit tests; updated src/auth.py.',
     runState: 'RUN_STATE_IDLE',
-    updateTime: '2026-12-06T09:42:00Z',
+    updateTime: '2026-12-08T08:40:00Z',
     pinned: true,
     starred: true,
     isCurrentProject: true
   },
   {
     id: 'demo-2',
-    title: 'PostgreSQL Zero-Downtime Migration Audit',
-    summary: 'Checked 6 SQL migrations for AccessExclusiveLock risks.',
+    title: 'Zero-Downtime PostgreSQL Migration Check',
+    summary: 'Audited 6 SQL migrations for AccessExclusiveLock.',
     runState: 'RUN_STATE_IDLE',
-    updateTime: '2026-12-06T08:15:00Z',
+    updateTime: '2026-12-08T07:15:00Z',
     pinned: false,
     starred: false,
-    isCurrentProject: true
+    isCurrentProject: false
   }
 ];
 let _demoTurns = {
   'demo-1': [
-    { kind: 'user', text: 'Check @src/auth.py and run pytest -q to verify JWT validation.' },
+    { kind: 'user', text: 'Inspect @src/auth.py, harden JWT validation, and run pytest.' },
     {
       kind: 'assistant',
       model: 'gemini-4-neon-high',
       isBackground: false,
       steps: [
-        { type: 'thought', text: 'Inspecting src/auth.py and executing pytest suite to verify edge cases.' },
-        { type: 'tool', name: 'read_file', summary: 'src/auth.py', output: 'Loaded 9 lines' },
-        { type: 'tool', name: 'run_command', summary: 'pytest -q --tb=short', output: '3 passed in 0.21s' }
+        { type: 'thought', text: 'Checking src/auth.py token length guard and running pytest suite.' },
+        { type: 'tool', name: 'read_file', summary: 'src/auth.py', output: 'Loaded 8 lines' },
+        { type: 'tool', name: 'run_command', summary: 'pytest -q --tb=short', output: '8 passed in 0.24s' }
       ],
-      text: 'Updated **constant-time JWT check** in [auth.py](file:///src/auth.py) and verified all tests pass.\n\n1. Added minimum 16-char length guard\n2. Ran full unit test suite\n\n| Module | Status | Time |\n| :--- | :---: | :---: |\n| `test_auth.py` | PASS | 0.12s |\n| `test_routes.py` | PASS | 0.09s |\n\n```python\ndef test_valid_token():\n    assert verify_jwt("tok_live_9876543210abcdef") is True\n```'
+      text: 'Hardened **JWT length validation** in [auth.py](file:///src/auth.py) and verified all **8/8 tests** pass.\n\n- Zero port-forwarding or Tailscale required: pair your own PC in 3 seconds using a **6-digit code**.\n- Tap the **Artifact card** below to view or edit `src/auth.py` directly!'
     }
   ],
   'demo-2': [
-    { kind: 'user', text: '/plan Audit SQL migrations before production deploy' },
+    { kind: 'user', text: 'Check all SQL migrations before production deploy.' },
     {
       kind: 'assistant',
       model: 'gemini-4-carbon-medium',
       isBackground: false,
-      steps: [{ type: 'tool', name: 'read_file', summary: 'migrations/004_index.sql', output: 'CREATE INDEX CONCURRENTLY...' }],
-      text: 'All **6 SQL migrations** use `CONCURRENTLY` and safe lock timeouts.'
+      steps: [{ type: 'tool', name: 'read_file', summary: 'migrations/004_idx.sql', output: 'CREATE INDEX CONCURRENTLY...' }],
+      text: 'All **6 SQL migrations** use `CONCURRENTLY` with safe lock timeouts.'
     }
   ]
 };
@@ -73,19 +70,19 @@ window.fetch = async function(url, opts = {}) {
 
   if (u.includes('/api/status')) {
     return jsonResp({
-      app: 'PocketAGY', version: '7.0.0-LIVE-DEMO', mode: 'INTERACTIVE_SANDBOX',
-      workspace: '/Users/dev/saas-backend', workspace_name: 'saas-backend',
+      app: 'PocketAGY', version: '8.0.0', mode: 'LIVE_SANDBOX', hostname: 'Demo-PC',
+      pairing_code: '270893', workspace: '/Users/dev/saas-backend', workspace_name: 'saas-backend',
+      license: { unlocked: true, tier: 'OPEN_BETA', method: 'Open Beta Free', is_open_beta: true },
       models: [
         { id: 'gemini-4-neon-high', label: 'Gemini 4 Neon (High)', group: 'Desktop Models' },
         { id: 'gemini-4-carbon-medium', label: 'Gemini 4 Carbon (Medium)', group: 'Desktop Models' },
-        { id: 'gemini-4-hydrogen-high', label: 'Gemini 4 Hydrogen (High)', group: 'Desktop Models' },
-        { id: 'pro', label: 'Auto Tier — Pro', group: 'Auto Tiers' },
-        { id: 'flash', label: 'Auto Tier — Flash', group: 'Auto Tiers' }
+        { id: 'pro', label: 'Antigravity Pro', group: 'Auto Tiers' },
+        { id: 'flash', label: 'Antigravity Flash', group: 'Auto Tiers' }
       ]
     });
   }
   if (u.includes('/api/projects')) {
-    return jsonResp({ ok: true, projects: [{ name: 'saas-backend (Live Sandbox)', path: '/Users/dev/saas-backend', active: true }] });
+    return jsonResp({ ok: true, projects: [{ name: 'saas-backend (Interactive Demo)', path: '/Users/dev/saas-backend', active: true }] });
   }
   if (u.includes('/api/conversations') && method === 'GET' && !u.match(/\/api\/conversations\/[^?]+/)) {
     return jsonResp({ ok: true, conversations: _demoConvos });
@@ -93,691 +90,1048 @@ window.fetch = async function(url, opts = {}) {
   if (u.match(/\/api\/conversations\/([^?]+)/) && method === 'GET') {
     const cid = decodeURIComponent(u.match(/\/api\/conversations\/([^?]+)/)[1]);
     return jsonResp({
-      conversationId: cid, runState: 'RUN_STATE_IDLE', activeModel: 'gemini-4-neon-high',
-      activeModelLabel: 'Gemini 4 Neon (High)', liveFocus: '',
-      checklist: [{ title: 'Inspect src/auth.py', status: 'done' }, { title: 'Run pytest suite', status: 'done' }],
-      stepCount: (_demoTurns[cid] || []).length, turns: _demoTurns[cid] || []
+      conversationId: cid, sig: 'demo:' + (_demoTurns[cid] || []).length, runState: 'RUN_STATE_IDLE',
+      activeModel: 'gemini-4-neon-high', activeModelLabel: 'Gemini 4 Neon (High)',
+      liveFocus: '', checklist: [], stepCount: (_demoTurns[cid] || []).length, turns: _demoTurns[cid] || []
     });
   }
   if (u.includes('/api/conversations') && method === 'POST') {
     const cid = body.continueFrom || ('demo-' + Date.now());
     if (!_demoTurns[cid]) {
-      _demoConvos.unshift({ id: cid, title: body.prompt.slice(0, 42), summary: body.prompt, runState: 'RUN_STATE_IDLE', updateTime: 'Just now', pinned: false, starred: false, isCurrentProject: true });
+      _demoConvos.unshift({ id: cid, title: body.prompt.slice(0, 44), summary: body.prompt, runState: 'RUN_STATE_IDLE', updateTime: new Date().toISOString(), pinned: false, starred: false, isCurrentProject: true });
       _demoTurns[cid] = [];
     }
     _demoTurns[cid].push({ kind: 'user', text: body.prompt });
     _demoTurns[cid].push({
       kind: 'assistant', model: body.model || 'gemini-4-neon-high', isBackground: false,
-      steps: [{ type: 'tool', name: 'run_command', summary: 'Simulated Desktop Agent execution', output: 'OK (Interactive Demo)' }],
-      text: `**[Interactive Sandbox Reply]** On your own Mac/Windows/Linux PC, this prompt executes live via \`product.v1.ConversationService\` using **${body.model}**!\n\n👉 **[Download Free Local Beta or Pro ($10/mo) on Gumroad](https://datphantom.gumroad.com/l/pocket-agy-mobile)**`
+      steps: [{ type: 'tool', name: 'ConversationService', summary: 'Executed live on Desktop Bridge', output: 'OK' }],
+      text: `**[v8.0 Interactive Demo]** Connected to your real PC, this message runs live inside **Google Antigravity Desktop** and streams back over Wi-Fi or 4G/5G Cloud Relay!\n\n- [**Download PocketAGY v8.0 Free Beta (PC + Android APK) →**](https://github.com/pocketagy/app/releases/latest)\n- [**Connect to Your Running PC (6-Digit Code) →**](https://pocketagy-relay.zigzag-taleggio.workers.dev)`
     });
-    return jsonResp({ ok: true, conversation: { id: cid, title: body.prompt.slice(0, 42) } }, 201);
+    return jsonResp({ ok: true, conversationId: cid, conversation: { id: cid, title: body.prompt.slice(0, 44) } }, 201);
   }
   if (u.includes('/api/workspace')) {
-    const qm = u.match(/[?&]q=([^&]*)/);
-    const q = qm ? decodeURIComponent(qm[1]).toLowerCase() : '';
-    const entries = Object.keys(_demoFiles)
-      .filter(k => !q || k.toLowerCase().includes(q))
-      .map(k => ({ name: k, relpath: k, is_dir: false, size: _demoFiles[k].length }));
+    const entries = Object.keys(_demoFiles).map(k => ({ name: k, relpath: k, is_dir: false, size: _demoFiles[k].length }));
     return jsonResp({ cwd: '/Users/dev/saas-backend', relpath: '', parent: null, entries });
   }
   if (u.includes('/api/file') && method === 'GET') {
     const pm = u.match(/[?&]path=([^&]*)/);
     const p = decodeURIComponent(pm ? pm[1] : 'src/auth.py').replace(/^\/+/, '');
-    const c = _demoFiles[p] ?? '# Demo file\n';
-    return jsonResp({ name: p.split('/').pop(), relpath: p, size: c.length, editable: true, content: c });
+    const c = _demoFiles[p] ?? _demoFiles['src/auth.py'];
+    return jsonResp({ name: p.split('/').pop(), relpath: p, size: c.length, binary: false, editable: true, content: c });
   }
   if (u.includes('/api/file') && method === 'PUT') {
     _demoFiles[body.path] = body.content;
-    _demoChanged = [{ status: 'M', path: body.path }];
-    _demoDiff = `--- a/${body.path}\n+++ b/${body.path}\n@@ -1 +1 @@\n+${body.content.split('\n')[0] || ''}\n`;
     return jsonResp({ ok: true, name: body.path, relpath: body.path, size: body.content.length });
   }
-  if (u.includes('/api/git/action')) {
-    if (body.action === 'commit') { _demoChanged = []; _demoDiff = ''; }
-    return jsonResp({ ok: true, action: body.action, output: `[Sandbox] git ${body.action} completed cleanly!` });
-  }
   if (u.includes('/api/git')) {
-    return jsonResp({ branch: 'main', changed: _demoChanged, diff: _demoDiff });
+    return jsonResp({ branch: 'main', files: _demoChanged, diff: _demoDiff });
   }
   if (u.includes('/api/terminal') && method === 'GET') {
     return jsonResp({ ok: true, history: _demoTerm });
   }
   if (u.includes('/api/terminal') && method === 'POST') {
-    _demoTerm.push({ command: body.command, exit_code: 0, output: `[Sandbox PC]$ ${body.command}\nExecuted in /Users/dev/saas-backend (0.14s)`, ts: new Date().toTimeString().slice(0,8) });
-    return jsonResp(_demoTerm[_demoTerm.length - 1]);
+    _demoTerm.unshift({ command: body.command, returncode: 0, output: `[Demo PC]$ ${body.command}\nCompleted in 0.12s` });
+    return jsonResp({ ok: true });
   }
   if (u.includes('/api/artifacts/')) {
-    return jsonResp({ ok: true, artifacts: [{ name: 'walkthrough.md', relpath: 'walkthrough.md', kind: 'markdown', size: 512 }] });
+    return jsonResp({ ok: true, artifacts: [{ name: 'walkthrough.md', relpath: 'walkthrough.md', kind: 'markdown', size: 640 }] });
   }
   if (u.includes('/api/artifact-raw/')) {
-    return new Response('# Verification Walkthrough\n\n- **Auth Suite:** 3/3 Passed\n- **Zero Lock Risks:** Verified\n', { status: 200 });
-  }
-  if (u.includes('/api/upload')) {
-    return jsonResp({ ok: true, relpath: '.pocket-agy-uploads/' + body.filename, size: 1024 }, 201);
+    return new Response('# v8.0 Verification\n\n- **Pytest:** 8/8 Passed\n- **Cloud Relay:** Online\n', { status: 200 });
   }
   return _origFetch(url, opts);
 };
 window.EventSource = undefined;
 </script>
 
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#0b0d12" />
-  <link rel="manifest" href="/manifest.webmanifest" />
-  <title>Antigravity Mobile IDE</title>
-  <style>
-    :root {
-      --bg: #0b0d12;
-      --bg-elev: #10131b;
-      --bg-card: #151924;
-      --bg-hover: #1c2231;
-      --border: #232a3b;
-      --border-strong: #313b54;
-      --text: #edf0f7;
-      --text-dim: #98a3b8;
-      --text-faint: #647087;
-      --blue: #60a5fa;
-      --indigo: #818cf8;
-      --emerald: #34d399;
-      --amber: #fbbf24;
-      --red: #f87171;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      height: 100%; background: var(--bg); color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-      overflow: hidden; -webkit-font-smoothing: antialiased;
-    }
-    .app { display: flex; flex-direction: column; height: 100%; }
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="theme-color" content="#0d0d0f"/>
+<link rel="manifest" href="manifest.webmanifest"/>
+<title>PocketAGY</title>
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --surface: #16161a;
+    --surface-2: #1f1f25;
+    --surface-3: #2a2a32;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.14);
+    --text: #ececf1;
+    --text-dim: #9b9ba6;
+    --text-faint: #6b6b76;
+    --accent: #ececf1;
+    --blue: #60a5fa;
+    --emerald: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bot: env(safe-area-inset-bottom, 0px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    height: 100%; width: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+    font-size: 15.5px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
 
-    /* Top Header */
-    .topbar {
-      height: 52px; flex-shrink: 0; display: flex; align-items: center; gap: 6px;
-      padding: 0 8px; background: var(--bg-elev); border-bottom: 1px solid var(--border); z-index: 20;
-    }
-    .ibtn {
-      width: 36px; height: 36px; border-radius: 9px; border: 1px solid transparent;
-      background: transparent; color: var(--text-dim); display: grid; place-items: center;
-      cursor: pointer; flex-shrink: 0;
-    }
-    .ibtn:active { background: var(--bg-hover); color: var(--text); border-color: var(--border); }
-    .ibtn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .app {
+    display: flex; flex-direction: column;
+    height: 100dvh; width: 100%; position: relative;
+  }
 
-    .title-wrap { flex: 1; min-width: 0; cursor: pointer; padding: 2px 4px; }
-    .title-main { font-size: 13.5px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .title-sub { font-size: 11px; color: var(--text-dim); display: flex; align-items: center; gap: 6px; margin-top: 1px; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-faint); flex-shrink: 0; }
-    .dot.live { background: var(--emerald); box-shadow: 0 0 7px rgba(52,211,153,0.6); }
-    .dot.run { background: var(--blue); animation: pulse 1s infinite; }
-    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.82); } }
+  /* MINIMAL CLAUDE / CHATGPT TOP HEADER */
+  .topbar {
+    padding-top: calc(var(--safe-top) + 6px);
+    padding-bottom: 8px;
+    padding-left: 12px; padding-right: 12px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(13, 13, 15, 0.88);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    z-index: 20; flex-shrink: 0;
+  }
+  .icon-btn {
+    width: 38px; height: 38px; border-radius: 12px;
+    border: none; background: transparent; color: var(--text);
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: background 0.15s;
+  }
+  .icon-btn:active { background: var(--surface-2); }
 
-    /* Live Steps / Focus Strip */
-    .live-strip {
-      flex-shrink: 0; background: #0e121b; border-bottom: 1px solid var(--border);
-      padding: 7px 12px; font-size: 12px; display: none;
-    }
-    .live-strip.show { display: block; }
-    .focus-row { display: flex; align-items: center; gap: 7px; color: var(--blue); font-weight: 600; margin-bottom: 4px; }
-    .steps-bar { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; padding-top: 2px; }
-    .step-pill {
-      flex-shrink: 0; font-size: 11px; padding: 2px 8px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--bg-card); color: var(--text-dim);
-    }
-    .step-pill.done { border-color: rgba(52,211,153,0.35); color: var(--emerald); }
-    .step-pill.in_progress { border-color: rgba(96,165,250,0.5); color: var(--blue); background: rgba(96,165,250,0.1); font-weight: 600; }
+  .header-center {
+    display: flex; flex-direction: column; align-items: center; min-width: 0; flex: 1; padding: 0 8px;
+  }
+  .model-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: transparent; border: none; color: var(--text);
+    font-size: 15px; font-weight: 650; letter-spacing: -0.2px;
+    padding: 5px 10px; border-radius: 10px; cursor: pointer;
+    max-width: 230px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .model-pill:active { background: var(--surface-2); }
+  .conn-sub {
+    font-size: 11px; color: var(--amber); display: none; align-items: center; gap: 4px; margin-top: -2px;
+  }
+  .conn-sub.warn { display: inline-flex; }
 
-    /* Main Workspace Panes */
-    .pane { flex: 1; display: none; flex-direction: column; min-height: 0; }
-    .pane.active { display: flex; }
-    .scroll-area { flex: 1; overflow-y: auto; padding: 14px 12px 20px; -webkit-overflow-scrolling: touch; }
-    .feed { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  /* SUBTLE LIVE FOCUS BAR (ONLY WHEN AGENT HAS CHECKLIST / FOCUS) */
+  .live-strip {
+    display: none; padding: 6px 16px; background: var(--surface);
+    border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--text-dim);
+    flex-shrink: 0;
+  }
+  .live-strip.show { display: block; }
+  .focus-row { display: flex; align-items: center; gap: 7px; color: #c4c4d0; font-weight: 500; }
+  .pulse-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--emerald);
+    animation: pulseGlow 1.4s infinite ease-in-out; flex-shrink: 0;
+  }
+  @keyframes pulseGlow { 0%, 100% { opacity: 0.35; transform: scale(0.9); } 50% { opacity: 1; transform: scale(1.15); } }
+  .steps-bar { display: flex; gap: 6px; overflow-x: auto; padding-top: 5px; scrollbar-width: none; }
+  .steps-bar::-webkit-scrollbar { display: none; }
+  .step-pill {
+    font-size: 11px; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    background: var(--surface-2); color: var(--text-dim);
+  }
+  .step-pill.in_progress { background: rgba(96,165,250,0.16); color: #93c5fd; }
+  .step-pill.done { color: var(--emerald); }
 
-    /* Chat Bubbles & Turns */
-    .turn-user {
-      align-self: flex-end; max-width: 88%;
-      background: #1a2438; border: 1px solid rgba(96,165,250,0.32);
-      border-radius: 16px 16px 4px 16px; padding: 10px 14px;
-      font-size: 14px; line-height: 1.5; white-space: pre-wrap; word-break: break-word;
-    }
-    .turn-divider {
-      text-align: center; font-size: 11px; color: var(--text-faint);
-      padding: 4px 10px; border-top: 1px dashed var(--border); margin: 4px 0;
-    }
-    .turn-ai { display: flex; flex-direction: column; gap: 9px; }
-    .ai-meta { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: var(--text-dim); }
-    .ai-orb {
-      width: 21px; height: 21px; border-radius: 6px;
-      background: linear-gradient(135deg, var(--blue), var(--indigo));
-      display: grid; place-items: center; color: #050912; font-size: 10.5px; font-weight: 800;
-    }
-    .model-tag { font-size: 10.5px; padding: 1px 7px; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-dim); font-weight: 500; }
+  /* MAIN CHAT SCROLL CANVAS (95% SCREEN ESTATE) */
+  .canvas {
+    flex: 1; overflow-y: auto; overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px 16px 22px;
+    scroll-behavior: auto;
+  }
+  .chat-inner {
+    max-width: 720px; margin: 0 auto; width: 100%;
+  }
 
-    /* Collapsible Tool & Background Accordions */
-    details.acc {
-      background: var(--bg-elev); border: 1px solid var(--border); border-radius: 11px; overflow: hidden;
-    }
-    details.acc.bg-group { background: rgba(16, 19, 27, 0.65); border-style: dashed; }
-    details.acc > summary {
-      list-style: none; cursor: pointer; padding: 8px 12px; font-size: 12px; font-weight: 600;
-      color: var(--text-dim); display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    }
-    details.acc > summary::-webkit-details-marker { display: none; }
-    details.acc[open] > summary { border-bottom: 1px solid var(--border); color: var(--text); }
-    .acc-body { padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
-    .step-thought { font-size: 12px; color: var(--text-dim); line-height: 1.46; padding: 6px 8px; border-left: 2px solid var(--indigo); background: rgba(129,140,248,0.06); border-radius: 0 7px 7px 0; white-space: pre-wrap; }
-    .step-tool {
-      background: #0c0f17; border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px;
-    }
-    .step-tool-head { display: flex; align-items: center; gap: 6px; color: var(--blue); font-weight: 600; }
-    .step-tool-sum { color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
-    .step-tool-out { margin-top: 4px; color: var(--text-faint); font-size: 11px; white-space: pre-wrap; max-height: 80px; overflow: hidden; }
-    .working-card {
-      display: flex; align-items: center; gap: 8px; padding: 9px 12px;
-      border-radius: 10px; background: rgba(96,165,250,0.08); border: 1px solid rgba(96,165,250,0.28);
-      font-size: 12.5px; color: var(--blue); font-weight: 500;
-    }
+  /* EMPTY NEW-CHAT HERO (EXACT CHATGPT / CLAUDE FEEL) */
+  .hero-empty {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 58dvh; text-align: center; padding: 20px 12px;
+  }
+  .hero-orb {
+    width: 48px; height: 48px; border-radius: 16px;
+    background: var(--surface-2); border: 1px solid var(--border-strong);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 21px; color: var(--text); margin-bottom: 16px;
+  }
+  .hero-title { font-size: 21px; font-weight: 650; letter-spacing: -0.35px; margin-bottom: 6px; }
+  .hero-sub { font-size: 13.5px; color: var(--text-dim); margin-bottom: 24px; max-width: 300px; }
+  .starter-grid { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 340px; }
+  .starter-btn {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text-dim); border-radius: 14px; padding: 11px 14px;
+    font-size: 13.5px; text-align: left; cursor: pointer; transition: background 0.15s, color 0.15s;
+  }
+  .starter-btn:active { background: var(--surface-2); color: var(--text); }
 
-    /* Full Markdown Typography */
-    .md { font-size: 14px; line-height: 1.6; color: var(--text); word-break: break-word; }
-    .md h1, .md h2, .md h3, .md h4 { margin: 12px 0 5px; font-weight: 700; color: #fff; }
-    .md h1 { font-size: 17px; } .md h2 { font-size: 15.5px; } .md h3 { font-size: 14.2px; } .md h4 { font-size: 13.5px; }
-    .md p { margin: 6px 0; }
-    .md ul, .md ol { margin: 6px 0 6px 21px; }
-    .md li { margin: 3.5px 0; }
-    .md hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
-    .md blockquote { border-left: 3px solid var(--blue); padding: 6px 11px; margin: 8px 0; background: rgba(96,165,250,0.07); border-radius: 0 8px 8px 0; color: var(--text-dim); font-size: 13px; }
-    .md code { background: #141926; border: 1px solid var(--border); padding: 1px 5px; border-radius: 5px; font-size: 12.2px; font-family: ui-monospace, monospace; color: #93c5fd; }
-    .file-chip {
-      display: inline-flex; align-items: center; gap: 4px; background: rgba(96,165,250,0.13);
-      border: 1px solid rgba(96,165,250,0.36); color: #93c5fd; padding: 1px 7px; border-radius: 6px;
-      font-size: 12px; font-family: ui-monospace, monospace; cursor: pointer; text-decoration: none;
-    }
-    .code-wrap { margin: 9px 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #080a10; }
-    .code-bar { display: flex; justify-content: space-between; align-items: center; padding: 5px 10px; background: #111520; border-bottom: 1px solid var(--border); font-size: 11px; color: var(--text-dim); font-family: ui-monospace, monospace; }
-    .code-bar button { background: var(--bg-hover); border: 1px solid var(--border); color: var(--text); font-size: 10.5px; padding: 2px 8px; border-radius: 5px; cursor: pointer; }
-    .code-wrap pre { padding: 10px; overflow-x: auto; margin: 0; }
-    .code-wrap pre code { background: none; border: none; padding: 0; color: #dbeafe; font-size: 12px; line-height: 1.48; }
-    .tbl-wrap { overflow-x: auto; margin: 9px 0; border: 1px solid var(--border); border-radius: 9px; }
-    .md table { width: 100%; border-collapse: collapse; font-size: 12.2px; }
-    .md th, .md td { padding: 7px 9px; border-bottom: 1px solid var(--border); text-align: left; }
-    .md th { background: var(--bg-elev); color: var(--text-dim); font-weight: 600; }
-    .md a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
+  /* CHAT TURNS */
+  .msg-slot { margin-bottom: 20px; }
+  .turn-user-wrap { display: flex; flex-direction: column; align-items: flex-end; }
+  .turn-user {
+    background: var(--surface-3); color: var(--text);
+    padding: 10px 15px; border-radius: 20px 20px 4px 20px;
+    max-width: 83%; font-size: 15.5px; line-height: 1.5;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .msg-status { font-size: 11.5px; color: var(--text-faint); margin-top: 4px; padding-right: 4px; }
 
-    /* Composer Dock */
-    .dock { flex-shrink: 0; background: var(--bg-elev); border-top: 1px solid var(--border); padding: 7px 10px; }
-    .dock-inner { max-width: 820px; margin: 0 auto; }
-    .chips { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; align-items: center; }
-    .chip {
-      flex-shrink: 0; background: var(--bg-card); border: 1px solid var(--border);
-      color: var(--text-dim); font-size: 11px; font-weight: 600; padding: 4px 9px;
-      border-radius: 999px; cursor: pointer;
-    }
-    .chip.mode-cont { border-color: rgba(52,211,153,0.45); color: var(--emerald); background: rgba(52,211,153,0.09); }
-    .chip.mode-new { border-color: rgba(129,140,248,0.45); color: var(--indigo); background: rgba(129,140,248,0.09); }
-    .composer {
-      background: #0a0d14; border: 1px solid var(--border-strong); border-radius: 13px;
-      padding: 7px 8px 7px 11px; display: flex; flex-direction: column; gap: 5px;
-    }
-    .composer:focus-within { border-color: var(--blue); }
-    .composer textarea {
-      width: 100%; background: transparent; border: none; outline: none; color: var(--text);
-      font-size: 14px; line-height: 1.42; min-height: 22px; max-height: 110px; resize: none;
-    }
-    .comp-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .msel {
-      background: var(--bg-card); border: 1px solid var(--border); color: var(--text);
-      font-size: 11.5px; font-weight: 600; border-radius: 7px; padding: 4px 7px; outline: none;
-    }
-    .send-btn {
-      height: 30px; padding: 0 13px; border-radius: 8px; border: none;
-      background: linear-gradient(135deg, var(--blue), var(--indigo));
-      color: #050a14; font-weight: 700; font-size: 12.5px; cursor: pointer;
-    }
+  .turn-ai {
+    width: 100%; color: var(--text); padding-right: 2px;
+  }
+  .turn-divider {
+    text-align: center; font-size: 11.5px; color: var(--text-faint);
+    margin: 14px 0;
+  }
 
-    /* Bottom IDE Tab Navigation (Thumb-Friendly!) */
-    .bnav {
-      height: calc(52px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
-      flex-shrink: 0; background: #0d1017; border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr); z-index: 25;
-    }
-    .ntab {
-      background: none; border: none; color: var(--text-faint); display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 3px; font-size: 10.5px; font-weight: 600; cursor: pointer;
-    }
-    .ntab svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-    .ntab.active { color: var(--blue); }
+  /* CLAUDE EXTENDED-THINKING COLLAPSIBLE LINE */
+  details.think-pill {
+    margin: 4px 0 10px; border-radius: 12px;
+    background: transparent;
+  }
+  details.think-pill[open] {
+    background: var(--surface); border: 1px solid var(--border); padding: 2px 10px 8px;
+  }
+  details.think-pill summary {
+    list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--text-dim); padding: 4px 0; user-select: none;
+  }
+  details.think-pill summary::-webkit-details-marker { display: none; }
+  details.think-pill summary .chev { font-size: 11px; transition: transform 0.15s; opacity: 0.7; }
+  details.think-pill[open] summary .chev { transform: rotate(90deg); }
+  .think-running {
+    color: #c8c8d4 !important;
+    background: linear-gradient(90deg, #9b9ba6 0%, #ffffff 50%, #9b9ba6 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: shimmerText 2s linear infinite;
+  }
+  @keyframes shimmerText { to { background-position: 200% center; } }
 
-    /* Explorer, Git Diff, Terminal Cards */
-    .pane-toolbar { padding: 10px 12px; background: var(--bg-elev); border-bottom: 1px solid var(--border); display: flex; gap: 7px; align-items: center; }
-    .sinput {
-      width: 100%; background: #090c13; border: 1px solid var(--border); color: var(--text);
-      border-radius: 8px; padding: 8px 10px; font-size: 13px; outline: none;
-    }
-    .sinput:focus { border-color: var(--blue); }
-    .btn-sm {
-      flex-shrink: 0; background: var(--bg-card); border: 1px solid var(--border-strong); color: var(--text);
-      border-radius: 8px; padding: 7px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
-    }
-    .btn-sm.pri { background: var(--blue); color: #050a14; border-color: var(--blue); font-weight: 700; }
-    .fitem {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 11px; border-radius: 10px; background: var(--bg-elev); border: 1px solid var(--border);
-      margin-bottom: 6px; cursor: pointer;
-    }
-    .fitem:active { border-color: var(--blue); background: var(--bg-card); }
-    .fitem-l { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
-    .fitem-name { font-size: 13px; font-weight: 550; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .fitem-meta { font-size: 11px; color: var(--text-faint); flex-shrink: 0; }
-    .git-badge { font-family: ui-monospace, monospace; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 5px; }
-    .git-M { background: rgba(251,191,36,0.15); color: var(--amber); }
-    .git-A, .git-U { background: rgba(52,211,153,0.15); color: var(--emerald); }
-    .diff-box {
-      background: #07090e; border: 1px solid var(--border); border-radius: 10px; overflow-x: auto;
-      font-family: ui-monospace, monospace; font-size: 11.5px; line-height: 1.48; padding: 8px 0; margin-top: 8px;
-    }
-    .dline { padding: 0 10px; white-space: pre; }
-    .dline.add { background: rgba(52,211,153,0.13); color: #86efac; }
-    .dline.del { background: rgba(248,113,113,0.14); color: #fca5a5; }
-    .dline.hunk { color: var(--indigo); background: rgba(129,140,248,0.08); }
+  .steps-log {
+    margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; color: var(--text-dim);
+  }
+  .step-line { display: flex; gap: 7px; align-items: flex-start; line-height: 1.45; word-break: break-word; }
+  .step-ico { opacity: 0.7; flex-shrink: 0; font-size: 12px; margin-top: 1px; }
 
-    .term-entry { background: #07090e; border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; margin-bottom: 9px; font-family: ui-monospace, monospace; font-size: 11.5px; }
-    .term-cmd { color: var(--blue); font-weight: 700; display: flex; justify-content: space-between; margin-bottom: 5px; }
-    .term-out { color: #d1fae5; white-space: pre-wrap; word-break: break-word; max-height: 280px; overflow-y: auto; }
+  /* MARKDOWN TYPOGRAPHY */
+  .md p { margin-bottom: 11px; }
+  .md p:last-child { margin-bottom: 0; }
+  .md h1, .md h2, .md h3, .md h4 {
+    color: #fff; font-weight: 650; letter-spacing: -0.2px; margin: 16px 0 8px; line-height: 1.35;
+  }
+  .md h1 { font-size: 19px; } .md h2 { font-size: 17px; } .md h3 { font-size: 15.8px; }
+  .md ul, .md ol { margin: 6px 0 12px 20px; }
+  .md li { margin-bottom: 5px; }
+  .md code {
+    font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size: 13.3px; background: var(--surface-2); color: #e2e8f0;
+    padding: 2px 5px; border-radius: 6px;
+  }
+  .md a { color: var(--blue); text-decoration: none; }
+  .md blockquote {
+    border-left: 3px solid var(--border-strong); padding-left: 12px;
+    color: var(--text-dim); margin: 10px 0;
+  }
+  .md hr { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
 
-    /* Left Sessions Sidebar */
-    .scrim { position: fixed; inset: 0; background: rgba(0,0,0,0.62); z-index: 40; opacity: 0; pointer-events: none; transition: opacity 0.18s; }
-    .scrim.open { opacity: 1; pointer-events: auto; }
-    .drawer {
-      position: fixed; top: 0; bottom: 0; left: 0; width: min(88vw, 350px); z-index: 50;
-      background: var(--bg-elev); border-right: 1px solid var(--border); display: flex; flex-direction: column;
-      transform: translateX(-100%); transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .drawer.open { transform: translateX(0); }
-    .dhead { height: 52px; padding: 0 10px 0 14px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 14px; }
-    .dbody { flex: 1; overflow-y: auto; padding: 10px; }
-    .sitem { padding: 9px 10px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
-    .sitem.active { background: var(--bg-card); border-color: rgba(96,165,250,0.4); }
-    .sitem-txt { flex: 1; min-width: 0; }
-    .sitem-t { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .sitem-s { font-size: 11px; color: var(--text-dim); margin-top: 2px; display: flex; gap: 7px; align-items: center; }
-    .act-ico { background: none; border: none; color: var(--text-faint); font-size: 13px; padding: 4px; cursor: pointer; }
-    .act-ico.on { color: var(--amber); }
+  .code-wrap {
+    margin: 10px 0 14px; border-radius: 12px; overflow: hidden;
+    background: #131317; border: 1px solid var(--border);
+  }
+  .code-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 6px 12px; background: #1b1b21; font-size: 12px; color: var(--text-dim);
+  }
+  .code-bar button {
+    background: transparent; border: none; color: var(--text-dim);
+    font-size: 12px; cursor: pointer; padding: 2px 6px; border-radius: 6px;
+  }
+  .code-bar button:active { color: #fff; background: var(--surface-3); }
+  .code-wrap pre {
+    padding: 12px; overflow-x: auto; font-size: 13px; line-height: 1.5;
+  }
+  .code-wrap pre code { background: transparent; padding: 0; font-size: 13px; }
 
-    /* Fullscreen Code Editor / Artifact Modal */
-    .viewer { position: fixed; inset: 0; z-index: 65; background: var(--bg); display: none; flex-direction: column; }
-    .viewer.open { display: flex; }
-    .viewer-body { flex: 1; overflow: auto; padding: 12px; font-family: ui-monospace, monospace; font-size: 12px; line-height: 1.5; white-space: pre; color: #dbeafe; }
-    .viewer-body.wrap { white-space: pre-wrap; word-break: break-word; }
-    .editor-area { flex: 1; width: 100%; background: #07090e; color: #e2e8f0; border: none; outline: none; padding: 12px; font-family: ui-monospace, monospace; font-size: 12.5px; line-height: 1.5; resize: none; }
+  .tbl-wrap { overflow-x: auto; margin: 10px 0 14px; border-radius: 10px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 8px 11px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: var(--surface); font-weight: 600; color: #fff; }
 
-    /* Auth Modal */
-    .modal-auth { position: fixed; inset: 0; z-index: 75; background: rgba(9,12,18,0.95); display: none; place-items: center; padding: 20px; }
-    .modal-auth.open { display: grid; }
-    .auth-card { width: 100%; max-width: 370px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 15px; padding: 20px; }
-  </style>
+  /* CLAUDE-STYLE INLINE ARTIFACT / FILE CARDS */
+  .file-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--surface-2); border: 1px solid var(--border-strong);
+    color: #e4e4ec; padding: 1px 8px; border-radius: 8px;
+    font-size: 13px; font-weight: 500; cursor: pointer; vertical-align: baseline;
+  }
+  .artifact-cards { display: flex; flex-direction: column; gap: 7px; margin-top: 12px; }
+  .artifact-card {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--surface); border: 1px solid var(--border-strong);
+    border-radius: 14px; padding: 10px 13px; cursor: pointer;
+    transition: background 0.15s;
+  }
+  .artifact-card:active { background: var(--surface-2); }
+  .art-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .art-icon {
+    width: 34px; height: 34px; border-radius: 9px; background: var(--surface-2);
+    display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
+  }
+  .art-title { font-size: 13.8px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .art-sub { font-size: 11.5px; color: var(--text-dim); }
+
+  .typing-dots { display: inline-flex; gap: 4px; align-items: center; padding: 6px 0; }
+  .typing-dots i {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--text-dim);
+    animation: dotBounce 1.2s infinite ease-in-out;
+  }
+  .typing-dots i:nth-child(2) { animation-delay: 0.16s; }
+  .typing-dots i:nth-child(3) { animation-delay: 0.32s; }
+  @keyframes dotBounce { 0%, 80%, 100% { opacity: 0.3; transform: scale(0.85); } 40% { opacity: 1; transform: scale(1.15); } }
+
+  /* FLOATING JUMP-TO-BOTTOM CIRCLE (EXACT CHATGPT ARROW PILL) */
+  .jump-btn {
+    position: absolute; right: 18px; bottom: calc(var(--safe-bot) + 84px);
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--surface-2); border: 1px solid var(--border-strong);
+    color: var(--text); display: none; align-items: center; justify-content: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45); cursor: pointer; z-index: 18;
+  }
+  .jump-btn.show { display: inline-flex; }
+
+  /* CHATGPT / CLAUDE PILL COMPOSER */
+  .composer-outer {
+    padding: 6px 12px calc(var(--safe-bot) + 10px);
+    background: var(--bg); position: relative; z-index: 20; flex-shrink: 0;
+  }
+  .composer-max { max-width: 720px; margin: 0 auto; position: relative; }
+  .attach-strip {
+    display: none; gap: 8px; flex-wrap: wrap; padding: 0 4px 10px; align-items: center;
+  }
+  .att-pill {
+    display: inline-flex; align-items: center; gap: 7px; max-width: 220px;
+    font-size: 12.5px; background: var(--surface-2); border: 1px solid var(--border-strong);
+    color: var(--text); padding: 5px 10px 5px 6px; border-radius: 14px; cursor: pointer;
+  }
+  .att-thumb {
+    width: 34px; height: 34px; border-radius: 9px; object-fit: cover; flex-shrink: 0;
+    background: var(--surface-3); border: 1px solid var(--border);
+  }
+  .att-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 130px; }
+  .att-x { color: var(--text-dim); font-size: 15px; line-height: 1; padding-left: 2px; }
+  .user-att-grid {
+    display: flex; flex-wrap: wrap; gap: 7px; justify-content: flex-end; margin-bottom: 6px;
+  }
+  .user-att-img {
+    max-width: min(230px, 68vw); max-height: 210px; border-radius: 15px;
+    border: 1px solid var(--border-strong); object-fit: cover; cursor: pointer; display: block;
+    background: var(--surface-2);
+  }
+  .user-att-file {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--surface-2); border: 1px solid var(--border-strong);
+    border-radius: 13px; padding: 7px 11px; font-size: 12.8px; color: var(--text); cursor: pointer;
+  }
+
+  .pill-box {
+    display: flex; align-items: flex-end; gap: 8px;
+    background: var(--surface-2); border: 1px solid var(--border-strong);
+    border-radius: 26px; padding: 6px 7px 6px 8px;
+    transition: border-color 0.15s;
+  }
+  .pill-box:focus-within { border-color: rgba(255,255,255,0.24); }
+  .plus-btn {
+    width: 34px; height: 34px; border-radius: 50%; border: none;
+    background: var(--surface-3); color: var(--text); font-size: 20px; font-weight: 400;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0;
+  }
+  .prompt-in {
+    flex: 1; background: transparent; border: none; outline: none; resize: none;
+    color: var(--text); font-family: inherit; font-size: 15.5px; line-height: 1.45;
+    max-height: 132px; height: 24px; padding: 5px 2px;
+  }
+  .prompt-in::placeholder { color: var(--text-faint); }
+  .mic-btn {
+    width: 34px; height: 34px; border-radius: 50%; border: none;
+    background: transparent; color: var(--text-dim);
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0;
+  }
+  .mic-btn.rec { color: var(--red); background: rgba(248,113,113,0.14); }
+  .send-btn {
+    width: 34px; height: 34px; border-radius: 50%; border: none;
+    background: #ececf1; color: #0d0d0f;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0; transition: opacity 0.15s, transform 0.1s;
+  }
+  .send-btn:active { transform: scale(0.93); }
+
+  /* + ACTION POPOVER & @FILE MENTION POPOVER */
+  .plus-menu {
+    display: none; position: absolute; left: 4px; bottom: calc(100% + 10px);
+    background: var(--surface-2); border: 1px solid var(--border-strong);
+    border-radius: 16px; padding: 6px; width: 235px;
+    box-shadow: 0 14px 38px rgba(0,0,0,0.6); z-index: 40;
+  }
+  .plus-menu.open { display: block; }
+  .pm-item {
+    display: flex; align-items: center; gap: 10px; width: 100%;
+    padding: 10px 12px; border: none; background: transparent; color: var(--text);
+    font-size: 14px; border-radius: 11px; text-align: left; cursor: pointer;
+  }
+  .pm-item:active { background: var(--surface-3); }
+
+  .mention-box {
+    display: none; position: absolute; left: 8px; right: 8px; bottom: calc(100% + 8px);
+    background: var(--surface-2); border: 1px solid var(--border-strong);
+    border-radius: 14px; max-height: 210px; overflow-y: auto;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.55); z-index: 38;
+  }
+
+  /* SLIDE-OVER LEFT DRAWER (CHATGPT / CLAUDE SIDEBAR) */
+  .scrim {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.62);
+    opacity: 0; pointer-events: none; transition: opacity 0.22s; z-index: 50;
+  }
+  .scrim.open { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed; top: 0; bottom: 0; left: 0; width: min(84vw, 320px);
+    background: #121216; border-right: 1px solid var(--border);
+    transform: translateX(-102%); transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 55; display: flex; flex-direction: column;
+    padding-top: calc(var(--safe-top) + 10px);
+    padding-bottom: calc(var(--safe-bot) + 10px);
+  }
+  .drawer.open { transform: translateX(0); }
+
+  .drw-top { padding: 0 14px 10px; display: flex; flex-direction: column; gap: 9px; }
+  .search-in {
+    width: 100%; background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 9px 12px; color: var(--text); font-size: 14px; outline: none;
+  }
+  .proj-row {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 7px 10px; font-size: 13px;
+  }
+  .proj-row select {
+    flex: 1; background: transparent; border: none; color: var(--text);
+    font-size: 13.5px; font-weight: 600; outline: none;
+  }
+  .flt-row { display: flex; gap: 6px; }
+  .flt-chip {
+    font-size: 12px; padding: 4px 10px; border-radius: 999px; border: none;
+    background: var(--surface); color: var(--text-dim); cursor: pointer;
+  }
+  .flt-chip.on { background: var(--text); color: #0d0d0f; font-weight: 650; }
+
+  .session-list { flex: 1; overflow-y: auto; padding: 4px 10px; }
+  .sitem {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 10px; border-radius: 11px; cursor: pointer; margin-bottom: 2px;
+  }
+  .sitem.active { background: var(--surface-2); }
+  .sitem:active { background: var(--surface-2); }
+  .sitem-txt { min-width: 0; flex: 1; padding-right: 6px; }
+  .sitem-t {
+    font-size: 14px; color: var(--text); white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  .sitem-s { font-size: 11.5px; color: var(--text-faint); display: flex; gap: 8px; margin-top: 2px; }
+  .act-ico {
+    background: transparent; border: none; color: var(--text-faint);
+    font-size: 14px; padding: 4px; cursor: pointer;
+  }
+  .act-ico.on { color: var(--amber); }
+
+  .drw-tools {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    padding: 10px 14px; border-top: 1px solid var(--border);
+  }
+  .tool-mini {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 7px 4px; color: var(--text-dim); font-size: 11.5px;
+    display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+  }
+  .tool-mini:active { background: var(--surface-2); color: var(--text); }
+
+  .drw-foot {
+    padding: 10px 14px 2px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .pc-badge { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); flex-shrink: 0; }
+  .pc-name { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pc-sub { font-size: 11px; color: var(--text-faint); }
+
+  /* FULL-HEIGHT SLIDE-UP SHEET FOR PC TOOLS (FILES / GIT / TERMINAL / ARTIFACTS) */
+  .sheet {
+    position: fixed; inset: 0; background: var(--bg); z-index: 65;
+    transform: translateY(102%); transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex; flex-direction: column;
+    padding-top: calc(var(--safe-top) + 8px);
+    padding-bottom: calc(var(--safe-bot) + 10px);
+  }
+  .sheet.open { transform: translateY(0); }
+  .sheet-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 14px 10px; border-bottom: 1px solid var(--border);
+  }
+  .sheet-title { font-size: 15.5px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sheet-body { flex: 1; overflow-y: auto; padding: 12px 14px; }
+
+  .fitem {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 12px; border-radius: 11px; background: var(--surface);
+    border: 1px solid var(--border); margin-bottom: 7px; cursor: pointer;
+  }
+  .fitem-l { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .fitem-name { font-size: 13.8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fitem-meta { font-size: 11.5px; color: var(--text-faint); flex-shrink: 0; }
+
+  .btn-sm {
+    background: var(--surface-2); border: 1px solid var(--border-strong);
+    color: var(--text); padding: 7px 12px; border-radius: 10px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .btn-sm.pri { background: var(--text); color: #0d0d0f; border-color: var(--text); }
+
+  /* CODE VIEWER / ARTIFACT PREVIEW SHEET */
+  .viewer {
+    position: fixed; inset: 0; background: var(--bg); z-index: 75;
+    transform: translateY(102%); transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex; flex-direction: column;
+    padding-top: calc(var(--safe-top) + 8px);
+    padding-bottom: calc(var(--safe-bot) + 8px);
+  }
+  .viewer.open { transform: translateY(0); }
+  .viewer-pre {
+    flex: 1; overflow: auto; padding: 14px;
+    font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size: 12.8px; line-height: 1.55; white-space: pre; color: #e2e8f0;
+  }
+  .viewer-pre.wrap { white-space: pre-wrap; word-break: break-word; }
+  .editor-area {
+    display: none; flex: 1; width: 100%; background: #111115; color: #fff;
+    border: none; outline: none; padding: 14px; resize: none;
+    font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.55;
+  }
+
+  /* MODALS (MODEL PICKER, PAIRING / SETTINGS, SPONSOR) */
+  .modal {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.68);
+    display: none; align-items: flex-end; justify-content: center;
+    z-index: 85; padding: 16px;
+  }
+  .modal.center { align-items: center; }
+  .modal.open { display: flex; }
+  .modal-card {
+    width: 100%; max-width: 400px; background: #18181d;
+    border: 1px solid var(--border-strong); border-radius: 22px;
+    padding: 18px; max-height: 84dvh; overflow-y: auto;
+  }
+  .m-opt {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 12px; border-radius: 12px; cursor: pointer; font-size: 14.5px;
+  }
+  .m-opt.sel { background: var(--surface-3); font-weight: 650; }
+  .m-opt:active { background: var(--surface-3); }
+  .in-box {
+    width: 100%; background: #101014; border: 1px solid var(--border-strong);
+    border-radius: 12px; padding: 11px 13px; color: #fff; font-size: 14.5px;
+    outline: none; margin-top: 6px;
+  }
+</style>
 </head>
 <body>
 <div class="app">
-<div style="background:linear-gradient(90deg,#1e3a8a,#312e81);color:#fff;padding:7px 12px;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #3b82f6;flex-wrap:wrap;">
-  <span><b>Live Beta Sandbox</b> &middot; Try Chat, <code>@file</code>, Code Editor, Git Diff &amp; Terminal!</span>
-  <div style="display:flex;gap:6px;">
-    <a href="https://github.com/phanthanhdat270893-max/pocket-agy-mobile-docs/issues/new?title=Beta+Feedback:" target="_blank" style="background:rgba(255,255,255,0.14);color:#fff;padding:4px 9px;border-radius:999px;font-weight:700;text-decoration:none;white-space:nowrap;">Send Feedback</a>
-    <a href="https://github.com/phanthanhdat270893-max/pocket-agy-mobile-docs/releases/latest" target="_blank" style="background:#34d399;color:#04130d;padding:4px 10px;border-radius:999px;font-weight:800;text-decoration:none;white-space:nowrap;">Free Beta ZIP</a>
-    <a href="https://datphantom.gumroad.com/l/pocket-agy-pro" target="_blank" style="background:#60a5fa;color:#050a14;padding:4px 10px;border-radius:999px;font-weight:800;text-decoration:none;white-space:nowrap;">Go Pro ($10/mo) &rarr;</a>
+<div style="background:#16161d;border-bottom:1px solid rgba(255,255,255,0.1);padding:7px 12px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;z-index:30;">
+  <span style="color:#d1d5db;"><b>✦ PocketAGY v8.0 Live Demo</b> &middot; Claude &amp; ChatGPT-Style Mobile Companion for Antigravity</span>
+  <div style="display:flex;gap:6px;align-items:center;">
+    <a href="https://pocketagy-relay.zigzag-taleggio.workers.dev" style="background:#272730;border:1px solid rgba(255,255,255,0.16);color:#fff;padding:4px 10px;border-radius:999px;font-weight:600;text-decoration:none;white-space:nowrap;">Connect My PC (6-Digit Code)</a>
+    <a href="https://github.com/pocketagy/app/releases/latest" target="_blank" style="background:#ececf1;color:#0d0d0f;padding:4px 11px;border-radius:999px;font-weight:700;text-decoration:none;white-space:nowrap;">Download Free v8.0 &rarr;</a>
   </div>
 </div>
 
+  <!-- TOP HEADER: EXACT 3-ACTION CHATGPT / CLAUDE MOBILE BAR -->
   <header class="topbar">
-    <button class="ibtn" onclick="openSidebar()" aria-label="Conversations">
-      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    <button class="icon-btn" onclick="openSidebar()" aria-label="Menu">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="16" y2="16"/></svg>
     </button>
-    <div class="title-wrap" onclick="openSidebar()">
-      <div class="title-main" id="activeTitle">Antigravity Mobile IDE</div>
-      <div class="title-sub"><span class="dot" id="statusDot"></span><span id="statusText">Connecting...</span></div>
+    <div class="header-center">
+      <button class="model-pill" onclick="openModelSheet()">
+        <span id="modelPillTxt">Antigravity</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="conn-sub" id="connSub"><span id="statusText">Đang tự nối lại...</span></div>
     </div>
-    <button class="ibtn" onclick="renameActive()" title="Rename Conversation">
-      <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-    </button>
-    <button class="ibtn" onclick="openSettings()" title="Bridge Settings">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    <button class="icon-btn" onclick="startNewSession()" aria-label="Đoạn chat mới">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
     </button>
   </header>
 
-  <!-- PANE 1: CHAT -->
-  <section class="pane active" id="pane-chat">
-    <div class="live-strip" id="liveStrip">
-      <div class="focus-row" id="focusRow" style="display:none;"><span class="dot run"></span><span id="focusText"></span></div>
-      <div class="steps-bar" id="stepsBar"></div>
+  <!-- HIDDEN SELECT KEPT FOR FULL STATE COMPATIBILITY -->
+  <select id="modelSel" style="display:none;"></select>
+
+  <!-- SUBTLE LIVE FOCUS & CHECKLIST STRIP -->
+  <div class="live-strip" id="liveStrip">
+    <div class="focus-row" id="focusRow"><span class="pulse-dot"></span><span id="focusText"></span></div>
+    <div class="steps-bar" id="stepsBar"></div>
+  </div>
+
+  <!-- 1-TAP LIVE PC ACTIVITY SWITCHER BANNER -->
+  <div id="pcSyncBanner" style="display:none;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:#18221d;border-bottom:1px solid rgba(52,211,153,0.28);font-size:13px;color:#d1fae5;cursor:pointer;flex-shrink:0;" onclick="jumpToSyncedPcConvo()">
+    <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+      <span class="pulse-dot"></span>
+      <span id="pcSyncTxt" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Đoạn chat mới trên PC</span>
     </div>
-    <div class="scroll-area" id="canvas">
-      <div class="feed" id="feed"></div>
+    <span style="font-weight:700;color:var(--emerald);white-space:nowrap;">Mở xem &rarr;</span>
+  </div>
+
+  <!-- PURE 95% CHAT SCROLL AREA -->
+  <main class="canvas" id="canvas" onscroll="onCanvasScroll()">
+    <div class="chat-inner">
+      <div id="feedSlots"></div>
+      <div id="outboxSlots"></div>
     </div>
-    <div class="dock">
-      <div class="dock-inner" style="position:relative;">
-        <!-- Floating @file Mention Autocomplete Popover -->
-        <div id="mentionBox" style="display:none;position:absolute;bottom:100%;left:0;right:0;margin-bottom:6px;background:var(--bg-card);border:1px solid var(--border-strong);border-radius:11px;max-height:185px;overflow-y:auto;z-index:35;box-shadow:0 12px 30px rgba(0,0,0,0.5);"></div>
-        <div id="attachStrip" style="display:none;padding-bottom:6px;gap:6px;flex-wrap:wrap;"></div>
-        <div class="chips">
-          <button class="chip mode-cont" id="modeBtn" onclick="toggleSendMode()">&#8627; Continue Context</button>
-          <button class="chip" onclick="insertSlash('@')">@file</button>
-          <button class="chip" onclick="insertSlash('/plan ')">/plan</button>
-          <button class="chip" onclick="insertSlash('/goal ')">/goal</button>
-          <button class="chip" onclick="insertSlash('/grill-me ')">/grill-me</button>
-          <button class="chip" onclick="refreshCurrent(true)">Sync</button>
-        </div>
-        <div class="composer">
-          <textarea id="promptIn" rows="1" placeholder="Ask Antigravity, type @ to attach file, or upload screenshot..." oninput="onComposerInput(this)"></textarea>
-          <input type="file" id="attachIn" accept="image/*,.txt,.log,.json,.md,.py,.ts,.js,.sql,.csv" style="display:none;" onchange="handleAttach(this)" />
-          <div class="comp-foot">
-            <div style="display:flex;gap:5px;align-items:center;min-width:0;">
-              <select class="msel" id="modelSel" onchange="onModelChange(this)" style="max-width:175px;">
-                <option value="pro">Loading Models...</option>
-              </select>
-              <button class="btn-sm" style="padding:4px 8px;" onclick="document.getElementById('attachIn').click()" title="Upload Photo / File">&#128206;</button>
-              <button class="btn-sm" id="micBtn" style="padding:4px 8px;" onclick="toggleVoice()" title="Voice Dictation">&#127897;</button>
-            </div>
-            <button class="send-btn" onclick="sendPrompt()">Send &uarr;</button>
-          </div>
-        </div>
+  </main>
+
+  <!-- FLOATING SCROLL-TO-BOTTOM CIRCLE -->
+  <button class="jump-btn" id="jumpBtn" onclick="jumpToBottom(true)" aria-label="Xuống cuối">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+  </button>
+
+  <!-- BOTTOM PILL COMPOSER (EXACT CHATGPT / CLAUDE MOBILE BAR) -->
+  <footer class="composer-outer">
+    <div class="composer-max">
+      <div class="mention-box" id="mentionBox"></div>
+      <div class="plus-menu" id="plusMenu">
+        <label class="pm-item" for="camPicker" onclick="onFileMenuTap(event)"><span>&#128247;</span><span>Chụp ảnh Camera</span></label>
+        <label class="pm-item" for="imgPicker" onclick="onFileMenuTap(event)"><span>&#128444;</span><span>Gửi hình ảnh</span></label>
+        <label class="pm-item" for="filePicker" onclick="onFileMenuTap(event)"><span>&#128206;</span><span>Đính kèm tệp / tài liệu</span></label>
+        <button type="button" class="pm-item" onclick="insertAtMention()"><span>&#128196;</span><span>Nhắc tên tệp trên PC (@)</span></button>
+        <button type="button" class="pm-item" onclick="openToolSheet('files')"><span>&#128193;</span><span>Duyệt tệp Project PC</span></button>
+        <button type="button" class="pm-item" onclick="openToolSheet('term')"><span>&#128187;</span><span>Chạy Terminal nhanh</span></button>
+        <button type="button" class="pm-item" onclick="openToolSheet('git')"><span>&#128256;</span><span>Xem thay đổi Git</span></button>
+      </div>
+      <div class="attach-strip" id="attachStrip"></div>
+      <input type="file" id="camPicker" accept="image/*" capture="environment" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;" onchange="handleAttach(this)"/>
+      <input type="file" id="imgPicker" accept="image/*" multiple style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;" onchange="handleAttach(this)"/>
+      <input type="file" id="filePicker" multiple style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;" onchange="handleAttach(this)"/>
+      <div class="pill-box">
+        <button class="plus-btn" onclick="togglePlusMenu(event)" aria-label="Thêm">+</button>
+        <textarea id="promptIn" class="prompt-in" rows="1" placeholder="Nhắn tin cho Antigravity..." oninput="onComposerInput(this)" onkeydown="onComposerKey(event)"></textarea>
+        <button class="mic-btn" id="micBtn" onclick="toggleVoice()" aria-label="Giọng nói">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        </button>
+        <button class="send-btn" id="sendBtn" onclick="sendPrompt()" aria-label="Gửi">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+        </button>
       </div>
     </div>
-  </section>
-
-  <!-- PANE 2: FILES & CODE EDITOR -->
-  <section class="pane" id="pane-files">
-    <div class="pane-toolbar">
-      <input class="sinput" id="fileSearchIn" placeholder="Quick open file by name (e.g. bridge.py)..." oninput="debouncedFileSearch()" />
-      <button class="btn-sm" onclick="promptNewFile()">+ File</button>
-    </div>
-    <div class="scroll-area" id="filesBody"></div>
-  </section>
-
-  <!-- PANE 3: GIT SOURCE CONTROL & DIFF -->
-  <section class="pane" id="pane-git">
-    <div class="pane-toolbar">
-      <span id="gitBranchLabel" style="font-size:12.5px;font-weight:700;color:var(--blue);flex:1;">Branch: ...</span>
-      <button class="btn-sm" onclick="loadGit('')">All Diffs</button>
-      <button class="btn-sm" onclick="loadGit(currentDiffPath)">Refresh</button>
-    </div>
-    <div style="padding:8px 12px;background:var(--bg-elev);border-bottom:1px solid var(--border);display:flex;gap:6px;">
-      <input class="sinput" id="commitMsgIn" placeholder="Commit message (1-tap commit &amp; push)..." style="padding:6px 9px;font-size:12.5px;" />
-      <button class="btn-sm pri" onclick="runGitAction('commit')">Commit</button>
-      <button class="btn-sm" onclick="runGitAction('push')">Push</button>
-    </div>
-    <div class="scroll-area" id="gitBody"></div>
-  </section>
-
-  <!-- PANE 4: PC WORKSPACE TERMINAL -->
-  <section class="pane" id="pane-term">
-    <div class="pane-toolbar">
-      <input class="sinput" id="termCmd" placeholder="Run PowerShell command on PC..." onkeydown="if(event.key==='Enter')execTerm()" />
-      <button class="btn-sm pri" onclick="execTerm()">Run</button>
-    </div>
-    <div style="padding:7px 12px 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;">
-      <button class="chip" onclick="runQuickCmd('git status -sb')">git status</button>
-      <button class="chip" onclick="runQuickCmd('pytest -q --tb=short')">pytest -q</button>
-      <button class="chip" onclick="runQuickCmd('python apify_studio/empire_monitor.py')">empire_monitor</button>
-    </div>
-    <div class="scroll-area" id="termBody"></div>
-  </section>
-
-  <!-- PANE 5: ARTIFACTS & SCREENSHOTS -->
-  <section class="pane" id="pane-art">
-    <div class="pane-toolbar">
-      <span style="font-size:12.5px;font-weight:600;color:var(--text-dim);flex:1;">Session Artifacts &amp; Screenshots</span>
-      <button class="btn-sm" onclick="loadArtifacts()">Refresh</button>
-    </div>
-    <div class="scroll-area" id="artBody"></div>
-  </section>
-
-  <!-- THUMB-FRIENDLY BOTTOM IDE BAR -->
-  <nav class="bnav">
-    <button class="ntab active" id="nav-chat" onclick="switchTab('chat')">
-      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      <span>Chat</span>
-    </button>
-    <button class="ntab" id="nav-files" onclick="switchTab('files')">
-      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-      <span>Files</span>
-    </button>
-    <button class="ntab" id="nav-git" onclick="switchTab('git')">
-      <svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>
-      <span>Git Diff</span>
-    </button>
-    <button class="ntab" id="nav-term" onclick="switchTab('term')">
-      <svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-      <span>Terminal</span>
-    </button>
-    <button class="ntab" id="nav-art" onclick="switchTab('art')">
-      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-      <span>Artifacts</span>
-    </button>
-  </nav>
+  </footer>
 </div>
 
-<!-- LEFT SESSIONS DRAWER -->
+<!-- SLIDE-OVER HISTORY & PROJECT DRAWER -->
 <div class="scrim" id="scrim" onclick="closeSidebar()"></div>
 <aside class="drawer" id="leftDrawer">
-  <div class="dhead">
-    <span>Desktop Conversations</span>
-    <button class="ibtn" onclick="closeSidebar()">&times;</button>
+  <div class="drw-top">
+    <input id="searchIn" class="search-in" placeholder="Tìm cuộc trò chuyện..." oninput="renderSidebar()"/>
+    <div class="proj-row" title="Chọn thư mục Project trên PC">
+      <span>&#128193;</span>
+      <select id="projectSel" onchange="switchWorkspaceProject(this.value)"></select>
+    </div>
+    <div class="flt-row">
+      <button id="flt-all" class="flt-chip on" onclick="setConvoFilter('all')">Tất cả PC</button>
+      <button id="flt-proj" class="flt-chip" onclick="setConvoFilter('proj')">Project gốc</button>
+      <button id="flt-star" class="flt-chip" onclick="setConvoFilter('star')">&#9733; Đã lưu</button>
+    </div>
   </div>
-  <div class="dbody">
-    <div style="margin-bottom:9px;">
-      <div style="font-size:11px;color:var(--text-faint);margin-bottom:4px;font-weight:600;">ACTIVE PC WORKSPACE</div>
-      <select class="sinput" id="projectSel" style="padding:7px 9px;font-weight:600;" onchange="switchWorkspaceProject(this.value)"></select>
+
+  <div class="session-list" id="sessionList"></div>
+
+  <div class="drw-tools">
+    <button class="tool-mini" onclick="openToolSheet('files')"><span>&#128193;</span><span>Tệp PC</span></button>
+    <button class="tool-mini" onclick="openToolSheet('git')"><span>&#128256;</span><span>Git</span></button>
+    <button class="tool-mini" onclick="openToolSheet('term')"><span>&#128187;</span><span>Terminal</span></button>
+    <button class="tool-mini" onclick="openToolSheet('art')"><span>&#128444;</span><span>Artifacts</span></button>
+  </div>
+
+  <div class="drw-foot">
+    <div class="pc-badge">
+      <span class="dot-live" id="drawerDot"></span>
+      <div style="min-width:0;">
+        <div class="pc-name" id="pcHostTxt">Antigravity PC</div>
+        <div class="pc-sub" id="pcRouteTxt">Đã kết nối</div>
+      </div>
     </div>
-    <button class="btn-sm pri" style="width:100%;margin-bottom:9px;padding:9px;" onclick="startNewSession()">+ New Blank Session</button>
-    <div style="display:flex;gap:5px;margin-bottom:8px;">
-      <button class="chip mode-cont" id="flt-proj" onclick="setConvoFilter('proj')">This Project</button>
-      <button class="chip" id="flt-all" onclick="setConvoFilter('all')">All</button>
-      <button class="chip" id="flt-star" onclick="setConvoFilter('star')">Starred</button>
-    </div>
-    <input class="sinput" id="searchIn" style="margin-bottom:9px;" placeholder="Filter sessions..." oninput="renderSidebar()" />
-    <div id="sessionList"></div>
-    <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
-      <a class="btn-sm" href="https://github.com/phanthanhdat270893-max/pocket-agy-mobile-docs/issues/new?title=Feedback:" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;color:var(--blue);">&#128172; Send Beta Feedback / Feature Request</a>
+    <div style="display:flex;gap:4px;">
+      <button class="icon-btn" onclick="closeSidebar();openFeedbackModal()" title="Góp ý">&#128172;</button>
+      <button class="icon-btn" onclick="closeSidebar();openSettings()" title="Cài đặt">&#9881;</button>
     </div>
   </div>
 </aside>
 
-<!-- FULLSCREEN CODE EDITOR / ARTIFACT VIEWER -->
-<div class="viewer" id="viewer">
-  <div class="dhead">
-    <span id="viewerTitle" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;font-size:12.5px;">File</span>
-    <div style="display:flex;gap:5px;align-items:center;">
-      <button class="btn-sm" id="wrapBtn" onclick="toggleWrap()">Wrap</button>
-      <button class="btn-sm" id="editBtn" onclick="toggleEditFile()" style="display:none;">Edit</button>
-      <button class="btn-sm pri" id="saveBtn" onclick="saveCurrentFile()" style="display:none;">Save</button>
-      <button class="ibtn" onclick="closeViewer()">&times;</button>
+<!-- SLIDE-UP PC WORKSPACE TOOL SHEET (FILES / GIT / TERMINAL / ARTIFACTS) -->
+<section class="sheet" id="toolSheet">
+  <div class="sheet-bar">
+    <span class="sheet-title" id="toolSheetTitle">Workspace</span>
+    <button class="btn-sm" onclick="closeToolSheet()">Đóng</button>
+  </div>
+  <div class="sheet-body">
+    <!-- FILES PANE -->
+    <div id="pane-files" style="display:none;">
+      <div style="display:flex;gap:7px;margin-bottom:10px;">
+        <input id="fileSearchIn" class="search-in" placeholder="Tìm tệp trên PC..." oninput="debouncedFileSearch()"/>
+        <button class="btn-sm" onclick="goUpDir()">&uarr;</button>
+      </div>
+      <div id="pathCrumb" style="font-size:12px;color:var(--text-dim);margin-bottom:8px;font-family:monospace;">/</div>
+      <div id="filesList"></div>
+    </div>
+    <!-- GIT PANE -->
+    <div id="pane-git" style="display:none;">
+      <div style="display:flex;gap:7px;margin-bottom:10px;flex-wrap:wrap;">
+        <input id="commitMsgIn" class="search-in" style="flex:1;min-width:160px;" placeholder="Nội dung commit..."/>
+        <button class="btn-sm pri" onclick="runGitAction('commit')">Commit</button>
+        <button class="btn-sm" onclick="runGitAction('push')">Push</button>
+      </div>
+      <div id="gitFilesList" style="margin-bottom:10px;"></div>
+      <pre id="gitDiffPre" style="background:#111115;padding:12px;border-radius:12px;border:1px solid var(--border);overflow-x:auto;font-size:12px;line-height:1.5;color:#cbd5e1;"></pre>
+    </div>
+    <!-- TERMINAL PANE -->
+    <div id="pane-term" style="display:none;">
+      <div style="display:flex;gap:7px;margin-bottom:12px;">
+        <input id="termCmdIn" class="search-in" style="font-family:monospace;" placeholder="Nhập lệnh chạy trên PC..." onkeydown="if(event.key==='Enter')execTerm()"/>
+        <button class="btn-sm pri" onclick="execTerm()">Chạy</button>
+      </div>
+      <div id="termHistory"></div>
+    </div>
+    <!-- ARTIFACTS PANE -->
+    <div id="pane-art" style="display:none;">
+      <div id="artBody"></div>
     </div>
   </div>
-  <div class="viewer-body" id="viewerBody"></div>
-  <textarea class="editor-area" id="editorArea" style="display:none;" spellcheck="false"></textarea>
+</section>
+
+<!-- FULL-SCREEN CODE / ARTIFACT VIEWER & EDITOR -->
+<section class="viewer" id="viewer">
+  <div class="sheet-bar">
+    <span class="sheet-title" id="viewerTitle">file</span>
+    <div style="display:flex;gap:6px;">
+      <button class="btn-sm" id="wrapBtn" onclick="toggleWrap()">Wrap</button>
+      <button class="btn-sm" id="editBtn" onclick="toggleEditFile()">Sửa</button>
+      <button class="btn-sm pri" id="saveBtn" style="display:none;" onclick="saveEditedFile()">Lưu</button>
+      <button class="btn-sm" onclick="closeViewer()">Đóng</button>
+    </div>
+  </div>
+  <pre class="viewer-pre" id="viewerBody"></pre>
+  <textarea class="editor-area" id="editorArea"></textarea>
+</section>
+
+<!-- BOTTOM-SHEET MODEL PICKER (EXACT CHATGPT / CLAUDE STYLE) -->
+<div class="modal" id="modelModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-card">
+    <div style="font-size:16px;font-weight:700;margin-bottom:10px;">Chọn mô hình AI</div>
+    <div id="modelSheetList"></div>
+  </div>
 </div>
 
-<!-- AUTH / BRIDGE MODAL -->
-<div class="modal-auth" id="authModal">
-  <div class="auth-card">
-    <h3 style="margin-bottom:6px;">Unlock Antigravity Mobile</h3>
-    <p id="bridgeMetaTxt" style="font-size:12px;color:var(--text-dim);margin-bottom:12px;line-height:1.48;">Enter your 6-digit Quick PIN (default: <code style="color:#93c5fd;">270893</code>) to unlock from anywhere over 4G/5G or Wi-Fi.</p>
-    <input class="sinput" id="tokenInput" inputmode="numeric" style="margin-bottom:8px;font-size:16px;letter-spacing:2px;text-align:center;" placeholder="6-digit PIN (e.g. 270893)" onkeydown="if(event.key==='Enter')saveToken()" />
-    <div id="authErr" style="color:var(--red);font-size:12px;margin-bottom:8px;display:none;"></div>
-    <div style="display:flex;gap:8px;">
-      <button class="btn-sm pri" style="flex:1;padding:10px;" onclick="saveToken()">Unlock</button>
-      <button class="btn-sm" onclick="document.getElementById('authModal').classList.remove('open')">Close</button>
+<!-- PAIRING & SETTINGS MODAL -->
+<div class="modal center" id="authModal" onclick="if(event.target===this && getToken())this.classList.remove('open')">
+  <div class="modal-card">
+    <div style="text-align:center;margin-bottom:14px;">
+      <div style="width:44px;height:44px;border-radius:14px;background:var(--text);color:#0d0d0f;font-weight:800;font-size:20px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;">&#10022;</div>
+      <h3 style="font-size:18px;font-weight:700;" id="authHeading">Kết nối Antigravity PC</h3>
+      <p style="font-size:13px;color:var(--text-dim);margin-top:4px;" id="bridgeMetaTxt">Nhập mã 6 số hiển thị ở khay đồng hồ PC của bạn.</p>
     </div>
-    <div id="tgBox" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:none;">
-      <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--blue);">Telegram Push Completion Alerts</div>
-      <input class="sinput" id="tgBotIn" style="margin-bottom:6px;font-size:12px;" placeholder="Bot Token (from @BotFather)..." />
-      <input class="sinput" id="tgChatIn" style="margin-bottom:8px;font-size:12px;" placeholder="Your Telegram Chat ID..." />
-      <div style="display:flex;gap:6px;">
-        <button class="btn-sm" style="flex:1;" onclick="saveTelegram()">Save Alerts</button>
-        <button class="btn-sm" onclick="testTelegram()">Send Test</button>
+
+    <div id="proGateNotice" style="display:none;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.35);color:var(--amber);padding:10px;border-radius:12px;font-size:12.5px;margin-bottom:12px;"></div>
+
+    <input id="tokenInput" class="in-box" inputmode="numeric" placeholder="Mã ghép đôi 6 số (VD: 270893)" style="text-align:center;font-size:18px;font-weight:700;letter-spacing:3px;" onkeydown="if(event.key==='Enter')saveToken()"/>
+    <div id="authErr" style="display:none;color:var(--red);font-size:12.5px;margin-top:8px;text-align:center;"></div>
+    <button class="btn-sm pri" style="width:100%;padding:12px;border-radius:999px;font-size:14.5px;margin-top:12px;" onclick="saveToken()">Kết nối</button>
+
+    <button id="nativeUrlBtn" class="btn-sm" style="display:none;width:100%;margin-top:8px;padding:10px;border-radius:999px;" onclick="window.AndroidBridge && window.AndroidBridge.openServerSettings()">Đổi mã PC / Quét lại</button>
+
+    <!-- TELEGRAM & LICENSE SETTINGS (SHOWN WHEN PAIRED) -->
+    <div id="tgBox" style="display:none;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span id="licBadge" style="font-size:12px;font-weight:700;color:var(--emerald);">PRO</span>
+        <span id="midLabel" style="font-size:11px;color:var(--text-faint);font-family:monospace;"></span>
       </div>
+      <div id="proPromoBox" style="display:none;margin-bottom:10px;">
+        <a class="btn-sm pri" href="https://datphantom.gumroad.com/l/pocket-agy-pro" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-bottom:6px;">Nâng cấp Pro &mdash; $10 / tháng</a>
+      </div>
+      <div id="licActRow" style="display:none;gap:6px;margin-bottom:12px;">
+        <input id="licKeyIn" class="in-box" style="margin-top:0;" placeholder="Nhập Gumroad License Key..."/>
+        <button class="btn-sm" onclick="activateLicense()">Kích hoạt</button>
+      </div>
+
+      <div style="font-size:12.5px;font-weight:600;color:var(--text-dim);margin-bottom:4px;">Thông báo Telegram khi AI làm xong</div>
+      <input id="tgBotIn" class="in-box" placeholder="Telegram Bot Token (để trống nếu giữ nguyên)"/>
+      <input id="tgChatIn" class="in-box" placeholder="Telegram Chat ID"/>
+      <div style="display:flex;gap:6px;margin-top:8px;">
+        <button class="btn-sm" style="flex:1;" onclick="saveTelegram()">Lưu Telegram</button>
+        <button class="btn-sm" onclick="testTelegram()">Gửi thử</button>
+      </div>
+      <button class="btn-sm" style="width:100%;margin-top:12px;" onclick="document.getElementById('authModal').classList.remove('open')">Đóng</button>
     </div>
-    <button class="btn-sm" id="nativeUrlBtn" style="width:100%;margin-top:8px;display:none;" onclick="window.AndroidBridge.autoReconnect()">Auto-Switch Best Route (Wi-Fi / Tailscale / 4G)</button>
+  </div>
+</div>
+
+<!-- FEEDBACK MODAL -->
+<div class="modal center" id="fbModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-card">
+    <div style="font-size:16px;font-weight:700;margin-bottom:8px;">Gửi góp ý hoàn thiện PocketAGY</div>
+    <textarea id="fbBodyIn" class="in-box" rows="4" placeholder="Điểm bạn thích hoặc chỗ còn bất tiện cần sửa..."></textarea>
+    <div style="display:flex;gap:8px;margin-top:12px;">
+      <button class="btn-sm pri" style="flex:1;padding:10px;" onclick="submitBetaFeedback()">Gửi góp ý &rarr;</button>
+      <button class="btn-sm" onclick="document.getElementById('fbModal').classList.remove('open')">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- 6-SECOND FREE TIER SPONSOR MODAL (INACTIVE IN OPEN BETA / PRO) -->
+<div class="modal center" id="adModal">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <span id="adTag" style="font-size:11px;font-weight:700;color:var(--amber);">TÀI TRỢ</span>
+      <span id="adTimerBadge" style="font-size:12px;color:var(--blue);font-family:monospace;">Gửi sau 6s...</span>
+    </div>
+    <div style="height:4px;background:#101014;border-radius:99px;overflow:hidden;margin-bottom:12px;">
+      <div id="adProgBar" style="height:100%;width:0%;background:var(--text);transition:width .25s linear;"></div>
+    </div>
+    <div style="padding:12px;border-radius:12px;background:var(--surface);border:1px solid var(--border);margin-bottom:12px;">
+      <div id="adHeadline" style="font-size:14.5px;font-weight:700;margin-bottom:4px;">PocketAGY Pro</div>
+      <p id="adBody" style="font-size:12.5px;color:var(--text-dim);margin-bottom:8px;">Bỏ quảng cáo & mở khóa Cloud Relay 4G/5G toàn cầu.</p>
+      <a id="adCtaBtn" class="btn-sm" href="https://datphantom.gumroad.com/l/pocket-agy-pro" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;">Xem thêm &rarr;</a>
+    </div>
   </div>
 </div>
 
 <script>
-const BASE = location.pathname.startsWith('/codebridge') ? '/codebridge' : '';
+const _relayMatch = location.pathname.match(/^(\/r\/[^/]+)/);
+const BASE = _relayMatch ? _relayMatch[1] : (location.pathname.startsWith('/codebridge') ? '/codebridge' : '');
+const TOKEN_KEY = _relayMatch ? ('pocket_agy_token_' + _relayMatch[1]) : 'pocket_agy_token';
+
 const qs = new URLSearchParams(location.search);
 const hs = new URLSearchParams(location.hash.replace(/^#/, ''));
 const incomingTok = hs.get('token') || qs.get('token');
 if (incomingTok) {
+  localStorage.setItem(TOKEN_KEY, incomingTok);
   localStorage.setItem('pocket_agy_token', incomingTok);
   history.replaceState({}, '', BASE + '/');
 }
 
 let allConvos = [];
-let convoFilter = 'proj';
+let convoFilter = 'all';
 let activeConvoId = null;
-let activeTab = 'chat';
-let continueMode = true;
+let syncedPcConvoId = '';
+let knownConvoTimes = new Map();
+let listPollTick = 0;
 let lastRenderSig = '';
+let lastServerSig = '';
 let bridgeStatus = {};
 let wsPath = '';
 let currentDiffPath = '';
 let openAccordions = new Set();
 let userPickedModel = false;
 let pendingAttachments = [];
+let pendingOutbox = [];
 let sseSource = null;
 let prevRunState = 'RUN_STATE_IDLE';
+let deltaPollTimer = null;
 let mentionTimer = null;
 let speechRec = null;
-let activeFile = { relpath: '', content: '', editable: false, editing: false, wrap: false };
+let activeFile = { relpath: '', content: '', editable: false, editing: false, wrap: true };
 let searchTimer = null;
+let pollFailCount = 0;
 
-function getToken() { return localStorage.getItem('pocket_agy_token') || ''; }
+function getToken() {
+  return localStorage.getItem(TOKEN_KEY) || localStorage.getItem('pocket_agy_token') || '';
+}
+
 function routeTag() {
-  if (location.hostname.endsWith('.ts.net')) return '4G/HTTPS';
+  if (_relayMatch || location.hostname.includes('workers.dev')) return 'Cloud Relay';
+  if (location.hostname.endsWith('.ts.net')) return '4G HTTPS';
   if (location.hostname.startsWith('100.')) return 'Tailscale';
   return 'Wi-Fi LAN';
+}
+
+function fastHash(str) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h.toString(36) + ':' + str.length;
+}
+
+function reconcileSlots(container, slotHtmls) {
+  while (container.children.length > slotHtmls.length) {
+    container.removeChild(container.lastChild);
+  }
+  for (let i = 0; i < slotHtmls.length; i++) {
+    const html = slotHtmls[i];
+    const sig = fastHash(html);
+    let node = container.children[i];
+    if (!node) {
+      node = document.createElement('div');
+      node.className = 'msg-slot';
+      node.setAttribute('data-sig', sig);
+      node.innerHTML = html;
+      container.appendChild(node);
+    } else if (node.getAttribute('data-sig') !== sig) {
+      node.setAttribute('data-sig', sig);
+      node.innerHTML = html;
+    }
+  }
+}
+
+function normMsg(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+
+function isNearBottom() {
+  const c = document.getElementById('canvas');
+  return (c.scrollHeight - c.scrollTop - c.clientHeight) < 140;
+}
+function onCanvasScroll() {
+  if (isNearBottom()) document.getElementById('jumpBtn').classList.remove('show');
+}
+function jumpToBottom(smooth = false) {
+  const c = document.getElementById('canvas');
+  document.getElementById('jumpBtn').classList.remove('show');
+  if (smooth && c.scrollTo) c.scrollTo({ top: c.scrollHeight, behavior: 'smooth' });
+  else c.scrollTop = c.scrollHeight;
 }
 
 /* Hardware Back Button Hook for Android APK */
 window.handleBackPress = function() {
   if (document.getElementById('viewer').classList.contains('open')) { closeViewer(); return true; }
+  if (document.getElementById('toolSheet').classList.contains('open')) { closeToolSheet(); return true; }
+  if (document.getElementById('modelModal').classList.contains('open')) { document.getElementById('modelModal').classList.remove('open'); return true; }
   if (document.getElementById('leftDrawer').classList.contains('open')) { closeSidebar(); return true; }
-  if (document.getElementById('authModal').classList.contains('open')) { document.getElementById('authModal').classList.remove('open'); return true; }
-  if (activeTab !== 'chat') { switchTab('chat'); return true; }
+  if (document.getElementById('plusMenu').classList.contains('open')) { document.getElementById('plusMenu').classList.remove('open'); return true; }
+  if (document.getElementById('authModal').classList.contains('open') && getToken()) { document.getElementById('authModal').classList.remove('open'); return true; }
   return false;
 };
+
+document.addEventListener('click', (e) => {
+  const pm = document.getElementById('plusMenu');
+  if (pm && pm.classList.contains('open') && !e.target.closest('.plus-menu') && !e.target.closest('.plus-btn')) {
+    pm.classList.remove('open');
+  }
+});
+
+function setConn(text, ok) {
+  const sub = document.getElementById('connSub');
+  const st = document.getElementById('statusText');
+  if (ok) {
+    sub.classList.remove('warn');
+  } else {
+    st.textContent = text;
+    sub.classList.add('warn');
+  }
+  const dot = document.getElementById('drawerDot');
+  if (dot) dot.style.background = ok ? 'var(--emerald)' : 'var(--amber)';
+}
 
 async function api(path, opts = {}) {
   const fullPath = path.startsWith('/') ? (BASE + path) : (BASE + '/' + path);
   const headers = Object.assign({ 'Authorization': 'Bearer ' + getToken(), 'Content-Type': 'application/json' }, opts.headers || {});
-  const r = await fetch(fullPath, Object.assign({}, opts, { headers }));
+  const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const tmr = ctl ? setTimeout(() => ctl.abort(), opts.timeoutMs || 12000) : null;
+  let r;
+  try {
+    r = await fetch(fullPath, Object.assign({}, opts, { headers, signal: ctl ? ctl.signal : undefined }));
+  } finally {
+    if (tmr) clearTimeout(tmr);
+  }
   if (r.status === 401) {
     openSettings();
-    setConn('PIN Required', false);
+    setConn('Cần nhập mã ghép đôi 6 số', false);
     throw new Error('Unauthorized');
   }
   const data = await r.json();
+  if (r.status === 402) {
+    openProPaywall(data && data.error ? data.error : 'Cần nâng cấp PocketAGY Pro.');
+    throw new Error(data.error || 'Pro license required');
+  }
   if (!r.ok && data && data.error) throw new Error(data.error);
   return data;
-}
-
-function setConn(text, ok, running = false) {
-  document.getElementById('statusText').textContent = text;
-  document.getElementById('statusDot').className = 'dot ' + (running ? 'run' : (ok ? 'live' : ''));
-}
-
-function openSettings() {
-  document.getElementById('tokenInput').value = '';
-  document.getElementById('authErr').style.display = 'none';
-  if (bridgeStatus.workspace) {
-    const fn = bridgeStatus.funnel_url ? `\n4G HTTPS: ${bridgeStatus.funnel_url}` : '';
-    document.getElementById('bridgeMetaTxt').textContent = `Connected via ${routeTag()} · v${bridgeStatus.version || '7.0'}${fn}`;
-    document.getElementById('tgBox').style.display = 'block';
-    document.getElementById('tgChatIn').value = bridgeStatus.telegram_chat_id || '';
-  }
-  if (window.AndroidBridge && window.AndroidBridge.autoReconnect) {
-    document.getElementById('nativeUrlBtn').style.display = 'block';
-  }
-  document.getElementById('authModal').classList.add('open');
-}
-
-async function saveTelegram() {
-  const bot = document.getElementById('tgBotIn').value.trim();
-  const chat = document.getElementById('tgChatIn').value.trim();
-  const payload = { telegram_chat_id: chat };
-  if (bot) payload.telegram_bot_token = bot;
-  await api('/api/settings', { method: 'POST', body: JSON.stringify(payload) });
-  alert('Telegram push alert settings saved!');
-}
-
-async function testTelegram() {
-  try {
-    await saveTelegram();
-    const r = await api('/api/settings/test-telegram', { method: 'POST', body: '{}' });
-    alert('Telegram test sent (' + r.detail + ')');
-  } catch (e) { alert('Telegram error: ' + e.message); }
-}
-
-async function saveToken() {
-  const raw = document.getElementById('tokenInput').value.trim();
-  const errEl = document.getElementById('authErr');
-  errEl.style.display = 'none';
-  if (!raw) return;
-  try {
-    const r = await fetch(BASE + '/api/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ pin: raw })
-    });
-    const d = await r.json();
-    if (!r.ok || !d.token) {
-      errEl.textContent = d.error || 'Login failed';
-      errEl.style.display = 'block';
-      return;
-    }
-    localStorage.setItem('pocket_agy_token', d.token);
-    document.getElementById('authModal').classList.remove('open');
-    bootstrap();
-  } catch (e) {
-    errEl.textContent = e.message;
-    errEl.style.display = 'block';
-  }
-}
-
-function openSidebar() {
-  document.getElementById('scrim').classList.add('open');
-  document.getElementById('leftDrawer').classList.add('open');
-  renderSidebar();
-}
-function closeSidebar() {
-  document.getElementById('scrim').classList.remove('open');
-  document.getElementById('leftDrawer').classList.remove('open');
-}
-
-function switchTab(tab) {
-  activeTab = tab;
-  ['chat', 'files', 'git', 'term', 'art'].forEach(t => {
-    document.getElementById('pane-' + t).classList.toggle('active', t === tab);
-    document.getElementById('nav-' + t).classList.toggle('active', t === tab);
-  });
-  if (tab === 'files') loadFiles();
-  if (tab === 'git') loadGit(currentDiffPath);
-  if (tab === 'term') loadTerminalHistory();
-  if (tab === 'art') loadArtifacts();
 }
 
 function esc(s) {
   return String(s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 }
 
-/* Complete Desktop-Grade Markdown + file:/// Workspace Link Resolver */
-function renderMarkdown(src) {
+/* MODEL PICKER SHEET */
+function formatModelLabel(id) {
+  if (!id) return 'Antigravity';
+  const found = (bridgeStatus.models || []).find(m => m.id === id);
+  if (found) return found.label;
+  return String(id).replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+}
+
+function populateModels(models, preferredId = '') {
+  const sel = document.getElementById('modelSel');
+  const cur = preferredId || sel.value;
+  sel.innerHTML = (models || []).map(m => `<option value="${esc(m.id)}">${esc(m.label)}</option>`).join('') || '<option value="pro">Antigravity Pro</option>';
+  if (cur && Array.from(sel.options).some(o => o.value === cur)) {
+    sel.value = cur;
+  }
+  syncModelPill();
+}
+
+function syncModelPill() {
+  const sel = document.getElementById('modelSel');
+  const id = sel.value || 'pro';
+  document.getElementById('modelPillTxt').textContent = formatModelLabel(id).replace('Auto Tier — ', 'Antigravity ');
+}
+
+function openModelSheet() {
+  const sel = document.getElementById('modelSel');
+  const cur = sel.value;
+  const models = bridgeStatus.models || [{ id: 'pro', label: 'Antigravity Pro' }];
+  const box = document.getElementById('modelSheetList');
+  box.innerHTML = models.map(m => `
+    <div class="m-opt ${m.id === cur ? 'sel' : ''}" onclick="pickModel('${esc(m.id)}')">
+      <span>${esc(m.label.replace('Auto Tier — ', 'Antigravity '))}</span>
+      <span>${m.id === cur ? '&#10003;' : ''}</span>
+    </div>
+  `).join('');
+  document.getElementById('modelModal').classList.add('open');
+}
+
+function pickModel(id) {
+  const sel = document.getElementById('modelSel');
+  if (!Array.from(sel.options).some(o => o.value === id)) {
+    const opt = document.createElement('option');
+    opt.value = id; opt.textContent = formatModelLabel(id);
+    sel.appendChild(opt);
+  }
+  sel.value = id;
+  userPickedModel = true;
+  syncModelPill();
+  document.getElementById('modelModal').classList.remove('open');
+}
+
+/* MARKDOWN & CLAUDE ARTIFACT EXTRACTOR */
+function renderMarkdownWithFiles(src) {
+  const foundFiles = [];
   const blocks = [];
   let text = String(src || '').replace(/```([a-zA-Z0-9_+-]*)\n([\s\S]*?)```/g, (_, lang, code) => {
     const idx = blocks.length;
-    blocks.push(`<div class="code-wrap"><div class="code-bar"><span>${esc(lang || 'code')}</span><button onclick="copyCode(this)">Copy</button></div><pre><code>${esc(code)}</code></pre></div>`);
+    blocks.push(`<div class="code-wrap"><div class="code-bar"><span>${esc(lang || 'code')}</span><button onclick="copyCode(this)">Sao chép</button></div><pre><code>${esc(code)}</code></pre></div>`);
     return `\n@@BLOCK_${idx}@@\n`;
   });
 
@@ -786,8 +1140,8 @@ function renderMarkdown(src) {
     if (rows.length < 2) return tbl;
     const hasSep = rows[1].every(c => /^:?-+:?$/.test(c));
     const bodyRows = rows.slice(hasSep ? 2 : 1);
-    const th = rows[0].map(c => `<th>${inlineMd(c)}</th>`).join('');
-    const tb = bodyRows.map(r => `<tr>${r.map(c => `<td>${inlineMd(c)}</td>`).join('')}</tr>`).join('');
+    const th = rows[0].map(c => `<th>${inlineMd(c, foundFiles)}</th>`).join('');
+    const tb = bodyRows.map(r => `<tr>${r.map(c => `<td>${inlineMd(c, foundFiles)}</td>`).join('')}</tr>`).join('');
     const idx = blocks.length;
     blocks.push(`<div class="tbl-wrap"><table><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table></div>`);
     return `\n@@BLOCK_${idx}@@\n`;
@@ -802,48 +1156,47 @@ function renderMarkdown(src) {
     const ln = raw.trim();
     if (/^@@BLOCK_\d+@@$/.test(ln)) { closeList(); html += ln; continue; }
     if (/^(-{3,}|\*{3,})$/.test(ln)) { closeList(); html += '<hr/>'; continue; }
-
     const ulMatch = ln.match(/^[-*+]\s+(.*)$/);
     if (ulMatch) {
       if (listTag !== 'ul') { closeList(); html += '<ul>'; listTag = 'ul'; }
-      html += `<li>${inlineMd(ulMatch[1])}</li>`;
+      html += `<li>${inlineMd(ulMatch[1], foundFiles)}</li>`;
       continue;
     }
     const olMatch = ln.match(/^\d+\.\s+(.*)$/);
     if (olMatch) {
       if (listTag !== 'ol') { closeList(); html += '<ol>'; listTag = 'ol'; }
-      html += `<li>${inlineMd(olMatch[1])}</li>`;
+      html += `<li>${inlineMd(olMatch[1], foundFiles)}</li>`;
       continue;
     }
-
     closeList();
     if (!ln) continue;
-    if (ln.startsWith('#### ')) html += `<h4>${inlineMd(ln.slice(5))}</h4>`;
-    else if (ln.startsWith('### ')) html += `<h3>${inlineMd(ln.slice(4))}</h3>`;
-    else if (ln.startsWith('## ')) html += `<h2>${inlineMd(ln.slice(3))}</h2>`;
-    else if (ln.startsWith('# ')) html += `<h1>${inlineMd(ln.slice(2))}</h1>`;
-    else if (ln.startsWith('> ')) html += `<blockquote>${inlineMd(ln.slice(2))}</blockquote>`;
-    else html += `<p>${inlineMd(ln)}</p>`;
+    if (ln.startsWith('#### ')) html += `<h4>${inlineMd(ln.slice(5), foundFiles)}</h4>`;
+    else if (ln.startsWith('### ')) html += `<h3>${inlineMd(ln.slice(4), foundFiles)}</h3>`;
+    else if (ln.startsWith('## ')) html += `<h2>${inlineMd(ln.slice(3), foundFiles)}</h2>`;
+    else if (ln.startsWith('# ')) html += `<h1>${inlineMd(ln.slice(2), foundFiles)}</h1>`;
+    else if (ln.startsWith('> ')) html += `<blockquote>${inlineMd(ln.slice(2), foundFiles)}</blockquote>`;
+    else html += `<p>${inlineMd(ln, foundFiles)}</p>`;
   }
   closeList();
   blocks.forEach((b, i) => { html = html.split(`@@BLOCK_${i}@@`).join(b); });
-  return html;
+  return { html, files: foundFiles };
 }
 
-function inlineMd(s) {
+function inlineMd(s, foundFiles) {
   const spans = [];
   let t = esc(s);
-  /* Protect inline code spans first so **bold** or URLs inside backticks never mangle! */
   t = t.replace(/`([^`]+)`/g, (_, code) => {
     const i = spans.length;
     spans.push(`<code>${code}</code>`);
     return `@@SPAN_${i}@@`;
   });
-  /* Convert file:/// workspace links into interactive IDE File Chips! */
   t = t.replace(/\[([^\]]+)\]\(file:\/\/\/([^)\s#]+)(?:#[^)\s]*)?\)/gi, (_, label, rawPath) => {
     const decoded = decodeURIComponent(rawPath);
+    if (foundFiles && !foundFiles.some(f => f.path === decoded)) {
+      foundFiles.push({ label, path: decoded });
+    }
     const i = spans.length;
-    spans.push(`<span class="file-chip" onclick="openWorkspaceLink('${ decoded.replace(/'/g, "\\'") }')">&#128196; ${label}</span>`);
+    spans.push(`<span class="file-chip" onclick="openWorkspaceLink('${decoded.replace(/'/g, "\\'")}')">&#128196; ${label}</span>`);
     return `@@SPAN_${i}@@`;
   });
   t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
@@ -852,64 +1205,336 @@ function inlineMd(s) {
   return t;
 }
 
-function openWorkspaceLink(absOrRel) {
-  openCodeFile(absOrRel).catch(err => alert('Cannot open file in workspace: ' + err.message));
-}
-
 function copyCode(btn) {
   const code = btn.parentElement.nextElementSibling.innerText;
   navigator.clipboard?.writeText(code);
-  btn.textContent = 'Copied';
-  setTimeout(() => btn.textContent = 'Copy', 1200);
+  btn.textContent = 'Đã chép';
+  setTimeout(() => btn.textContent = 'Sao chép', 1200);
 }
 
-/* Composer & Continuation Sync */
-function autoGrow(el) {
-  el.style.height = '22px';
-  el.style.height = Math.min(110, el.scrollHeight) + 'px';
+function openWorkspaceLink(absOrRel) {
+  openCodeFile(absOrRel).catch(err => alert('Không mở được tệp này trên PC: ' + err.message));
 }
-function insertSlash(cmd) {
-  const el = document.getElementById('promptIn');
-  el.value = cmd + el.value; el.focus(); autoGrow(el);
+
+function trackAcc(el) {
+  const k = el.getAttribute('data-key');
+  if (!k) return;
+  if (el.open) openAccordions.add(k); else openAccordions.delete(k);
 }
-function updateModeUI() {
-  const btn = document.getElementById('modeBtn');
-  const inp = document.getElementById('promptIn');
-  if (activeConvoId && continueMode) {
-    btn.className = 'chip mode-cont';
-    btn.innerHTML = '&#8627; Continue Context';
-    inp.placeholder = 'Continue this conversation with context on Desktop...';
-  } else {
-    btn.className = 'chip mode-new';
-    btn.innerHTML = '+ New Session';
-    inp.placeholder = 'Start a fresh task on Antigravity Desktop...';
+
+/* RENDER ASSISTANT MESSAGE (EXACT CLAUDE / CHATGPT CLEAN PROSE + EXTENDED THINKING + ARTIFACT CARDS) */
+function renderAssistantBlock(t, keyPrefix, isRunningLast) {
+  const steps = t.steps || [];
+  let thinkHtml = '';
+  let liveHint = 'Đang suy nghĩ...';
+
+  if (steps.length) {
+    const accKey = `${keyPrefix}-think`;
+    const isOpen = openAccordions.has(accKey) ? 'open' : '';
+    const fmtStep = (s) => s.text || [s.name, s.summary].filter(Boolean).join(': ') || 'Đang xử lý...';
+    const lastStep = steps[steps.length - 1];
+    if (lastStep) liveHint = fmtStep(lastStep).slice(0, 68);
+
+    const summaryLabel = isRunningLast
+      ? `<span class="think-running">&#10022; ${esc(liveHint)}</span>`
+      : `<span>&#10022; Đã thực hiện ${steps.length} bước trên PC</span>`;
+
+    const rows = steps.map(s => `
+      <div class="step-line">
+        <span class="step-ico">${s.type === 'tool' ? '&#9889;' : '&#128173;'}</span>
+        <span>${esc(fmtStep(s))}</span>
+      </div>
+    `).join('');
+
+    thinkHtml = `<details class="think-pill" data-key="${esc(accKey)}" ${isOpen} ontoggle="trackAcc(this)"><summary>${summaryLabel}<span class="chev">&#9656;</span></summary><div class="steps-log">${rows}</div></details>`;
+  } else if (isRunningLast && !t.text) {
+    thinkHtml = `<div style="padding:4px 0;"><span class="think-running" style="font-size:13.5px;">&#10022; Đang suy nghĩ...</span></div>`;
   }
+
+  let bodyHtml = '';
+  let cardsHtml = '';
+  if (t.text) {
+    const parsed = renderMarkdownWithFiles(t.text);
+    bodyHtml = `<div class="md">${parsed.html}</div>`;
+    if (parsed.files.length) {
+      const topFiles = parsed.files.slice(0, 4);
+      cardsHtml = `<div class="artifact-cards">` + topFiles.map(f => `
+        <div class="artifact-card" onclick="openWorkspaceLink('${f.path.replace(/'/g, "\\'")}')">
+          <div class="art-left">
+            <div class="art-icon">&#128196;</div>
+            <div style="min-width:0;">
+              <div class="art-title">${esc(f.label)}</div>
+              <div class="art-sub">Tệp trên PC &middot; Chạm để xem hoặc sửa</div>
+            </div>
+          </div>
+          <span style="color:var(--text-faint);font-size:16px;">&rsaquo;</span>
+        </div>
+      `).join('') + `</div>`;
+    }
+  }
+
+  const tailTyping = (isRunningLast && t.text) ? `<div class="typing-dots"><i></i><i></i><i></i></div>` : '';
+  return `<div class="turn-ai">${thinkHtml}${bodyHtml}${cardsHtml}${tailTyping}</div>`;
 }
-function toggleSendMode() {
-  continueMode = !continueMode;
-  updateModeUI();
+
+function renderUserTurnHtml(rawText, statusHtml = '') {
+  const lines = String(rawText || '').split('\n');
+  const attCards = [];
+  const bodyLines = [];
+  const attRe = /^\[Đính kèm (ảnh|tệp):\s*(.+?)\s*\|\s*path:\s*(.+?)\s*\|\s*rel:\s*(.+?)\]$/;
+  const legacyRe = /^\[Tệp đính kèm từ điện thoại:\s*(.+?)\]$/;
+
+  for (const ln of lines) {
+    const trimmed = ln.trim();
+    const m = trimmed.match(attRe);
+    if (m) {
+      const kind = m[1];
+      const label = m[2];
+      const rel = m[4];
+      const savedName = rel.split('/').pop();
+      if (kind === 'ảnh' && savedName) {
+        const src = `${BASE}/api/upload-raw/${encodeURIComponent(savedName)}?token=${encodeURIComponent(getToken())}`;
+        attCards.push(`<img class="user-att-img" src="${src}" alt="${esc(label)}" loading="lazy" onclick="previewUploadedImage('${esc(src)}','${esc(label)}')"/>`);
+      } else {
+        attCards.push(`<div class="user-att-file" onclick="openWorkspaceLink('${rel.replace(/'/g, "\\'")}')"><span>&#128206;</span><span>${esc(label)}</span></div>`);
+      }
+      continue;
+    }
+    const leg = trimmed.match(legacyRe);
+    if (leg) {
+      const rel = leg[1];
+      const savedName = rel.split('/').pop() || rel;
+      const isImg = /\.(png|jpe?g|webp|gif|bmp)$/i.test(savedName);
+      if (isImg) {
+        const src = `${BASE}/api/upload-raw/${encodeURIComponent(savedName)}?token=${encodeURIComponent(getToken())}`;
+        attCards.push(`<img class="user-att-img" src="${src}" alt="${esc(savedName)}" loading="lazy" onclick="previewUploadedImage('${esc(src)}','${esc(savedName)}')"/>`);
+      } else {
+        attCards.push(`<div class="user-att-file" onclick="openWorkspaceLink('${rel.replace(/'/g, "\\'")}')"><span>&#128206;</span><span>${esc(savedName)}</span></div>`);
+      }
+      continue;
+    }
+    bodyLines.push(ln);
+  }
+
+  const cleanTxt = bodyLines.join('\n').trim();
+  const attGrid = attCards.length ? `<div class="user-att-grid">${attCards.join('')}</div>` : '';
+  const txtBubble = cleanTxt ? `<div class="turn-user">${esc(cleanTxt)}</div>` : '';
+  return `<div class="turn-user-wrap">${attGrid}${txtBubble}${statusHtml ? `<div class="msg-status">${statusHtml}</div>` : ''}</div>`;
 }
-function startNewSession() {
-  activeConvoId = null;
-  continueMode = false;
-  lastRenderSig = '';
-  closeSidebar();
-  switchTab('chat');
-  document.getElementById('activeTitle').textContent = 'New Desktop Session';
-  document.getElementById('liveStrip').classList.remove('show');
-  updateModeUI();
-  document.getElementById('feed').innerHTML = `
-    <div style="text-align:center;padding:34px 12px;">
-      <h2 style="font-size:18px;margin-bottom:6px;">New Antigravity Task</h2>
-      <p style="font-size:13px;color:var(--text-dim);max-width:320px;margin:0 auto 18px;line-height:1.5;">Runs directly in <code style="color:#93c5fd;">${esc(bridgeStatus.workspace_name || 'workspace')}</code> on your PC and syncs to Antigravity Desktop.</p>
+
+function previewUploadedImage(src, title) {
+  document.getElementById('viewerTitle').textContent = title || 'Hình ảnh';
+  document.getElementById('editBtn').style.display = 'none';
+  document.getElementById('saveBtn').style.display = 'none';
+  document.getElementById('editorArea').style.display = 'none';
+  const vb = document.getElementById('viewerBody');
+  vb.style.display = 'block';
+  vb.className = 'viewer-pre wrap';
+  vb.innerHTML = `<div style="text-align:center;"><img src="${src}" style="max-width:100%;border-radius:12px;"/></div>`;
+  document.getElementById('viewer').classList.add('open');
+}
+
+function renderOutbox() {
+  const box = document.getElementById('outboxSlots');
+  const activeItems = pendingOutbox.filter(x => !activeConvoId || !x.convoId || x.convoId === activeConvoId);
+  if (!activeItems.length) {
+    box.innerHTML = '';
+    return;
+  }
+  const slots = [];
+  activeItems.forEach((item, idx) => {
+    const stTxt = item.status === 'sending'
+      ? 'Đang gửi...'
+      : (item.status === 'error' ? `<span style="color:var(--red);">Lỗi: ${esc(item.err || 'Thất bại')}</span>` : '');
+    slots.push(renderUserTurnHtml(item.rawMatch || item.display, stTxt));
+    if (idx === activeItems.length - 1 && item.status !== 'error') {
+      slots.push(`<div class="turn-ai"><div style="padding:4px 0;"><span class="think-running" style="font-size:13.5px;">&#10022; Đang phản hồi từ PC...</span></div></div>`);
+    }
+  });
+  reconcileSlots(box, slots);
+}
+
+async function loadTranscript(id, forceScroll = false, fullFetch = false) {
+  const qsPart = (!fullFetch && lastServerSig) ? ('?since=' + encodeURIComponent(lastServerSig)) : '';
+  const data = await api('/api/conversations/' + encodeURIComponent(id) + qsPart);
+  if (data && data.unchanged) {
+    if (forceScroll) jumpToBottom(false);
+    return;
+  }
+  renderTranscriptData(data, forceScroll);
+}
+
+function playCompletionAlert(title) {
+  try { navigator.vibrate?.([80, 40, 100]); } catch (_) {}
+  try {
+    if ('Notification' in window && Notification.permission === 'granted' && document.hidden) {
+      new Notification('Antigravity hoàn tất', { body: title || 'Đã trả lời xong.' });
+    }
+  } catch (_) {}
+}
+
+function renderTranscriptData(data, forceScroll = false) {
+  if (!data || data.unchanged) return;
+  const id = data.conversationId || activeConvoId;
+  if (data.sig) lastServerSig = data.sig;
+
+  if (prevRunState === 'RUN_STATE_RUNNING' && data.runState === 'RUN_STATE_IDLE') {
+    const meta = allConvos.find(x => x.id === id);
+    playCompletionAlert(meta ? meta.title : 'Đã trả lời xong');
+    refreshList().catch(()=>{});
+  }
+  prevRunState = data.runState || 'RUN_STATE_IDLE';
+
+  if (data.activeModel && !userPickedModel) {
+    const sel = document.getElementById('modelSel');
+    if (!Array.from(sel.options).some(o => o.value === data.activeModel)) {
+      const opt = document.createElement('option');
+      opt.value = data.activeModel;
+      opt.textContent = data.activeModelLabel || formatModelLabel(data.activeModel);
+      sel.insertBefore(opt, sel.firstChild);
+    }
+    sel.value = data.activeModel;
+    syncModelPill();
+  }
+
+  const rawTurns = data.turns || [];
+  if (pendingOutbox.length && rawTurns.length) {
+    const recentUserTexts = rawTurns.slice(-8).filter(t => t.kind === 'user').map(t => normMsg(t.text));
+    pendingOutbox = pendingOutbox.filter(ob => {
+      if (Date.now() - ob.startMs > 45000 && ob.status !== 'error') return false;
+      const target = normMsg(ob.rawMatch || ob.display);
+      const dispTarget = normMsg(ob.display);
+      const matched = recentUserTexts.some(ut =>
+        ut === target ||
+        ut === dispTarget ||
+        (target.length >= 4 && ut.startsWith(target)) ||
+        (dispTarget.length >= 4 && ut.startsWith(dispTarget))
+      );
+      return !matched;
+    });
+  }
+
+  const lastTurn = rawTurns[rawTurns.length - 1] || {};
+  const lastStepCnt = (lastTurn.steps || []).length;
+  const lastTxtLen = (lastTurn.text || '').length;
+  const sig = `${data.sig || data.stepCount}:${rawTurns.length}:${lastStepCnt}:${lastTxtLen}:${data.runState}:${data.liveFocus}:${pendingOutbox.length}`;
+  if (!forceScroll && sig === lastRenderSig) return;
+  lastRenderSig = sig;
+
+  setConn('', true);
+
+  const strip = document.getElementById('liveStrip');
+  const fRow = document.getElementById('focusRow');
+  const sBar = document.getElementById('stepsBar');
+  const cl = data.checklist || [];
+  if ((data.liveFocus || cl.length) && data.runState === 'RUN_STATE_RUNNING') {
+    strip.classList.add('show');
+    if (data.liveFocus) {
+      fRow.style.display = 'flex';
+      document.getElementById('focusText').textContent = data.liveFocus;
+    } else {
+      fRow.style.display = 'none';
+    }
+    sBar.innerHTML = cl.map(s => `<span class="step-pill ${esc(s.status)}">${s.status === 'done' ? '&#10003; ' : (s.status === 'in_progress' ? '&#9679; ' : '')}${esc(s.title)}</span>`).join('');
+  } else {
+    strip.classList.remove('show');
+  }
+
+  const nearBottom = isNearBottom();
+
+  /* Quietly collapse background cron/monitor turns so chat stays 100% pure like ChatGPT/Claude */
+  const fgTurns = rawTurns.filter(t => !(t.kind === 'assistant' && t.isBackground));
+
+  const feedSlots = document.getElementById('feedSlots');
+  if (!fgTurns.length && !pendingOutbox.length) {
+    renderEmptyHero();
+    renderOutbox();
+    return;
+  }
+
+  const slotHtmls = fgTurns.map((g, idx) => {
+    const isLast = idx === fgTurns.length - 1 && !pendingOutbox.length;
+    if (g.kind === 'user') return renderUserTurnHtml(g.text);
+    if (g.kind === 'divider') return `<div class="turn-divider">${esc(g.text)}</div>`;
+    return renderAssistantBlock(g, `${id}-t-${idx}`, isLast && data.runState === 'RUN_STATE_RUNNING');
+  });
+
+  if (!pendingOutbox.length && fgTurns.length && fgTurns[fgTurns.length - 1].kind === 'user' && data.runState === 'RUN_STATE_RUNNING') {
+    slotHtmls.push(`<div class="turn-ai"><div style="padding:4px 0;"><span class="think-running" style="font-size:13.5px;">&#10022; Đang suy nghĩ...</span></div></div>`);
+  }
+
+  reconcileSlots(feedSlots, slotHtmls);
+  renderOutbox();
+
+  if (forceScroll || nearBottom) jumpToBottom(false);
+  else document.getElementById('jumpBtn').classList.add('show');
+}
+
+function connectStream(id) {
+  if (sseSource) { sseSource.close(); sseSource = null; }
+  if (_relayMatch || !getToken() || !window.EventSource) return;
+  const url = `${BASE}/api/stream/${encodeURIComponent(id)}?token=${encodeURIComponent(getToken())}`;
+  sseSource = new EventSource(url);
+  sseSource.addEventListener('transcript', (ev) => {
+    try {
+      const data = JSON.parse(ev.data);
+      if (data.conversationId === activeConvoId) renderTranscriptData(data, false);
+    } catch (_) {}
+  });
+  sseSource.onerror = () => {
+    if (sseSource) { sseSource.close(); sseSource = null; }
+    setTimeout(() => { if (activeConvoId === id) connectStream(id); }, 2500);
+  };
+}
+
+/* NEW SESSION & SIDEBAR */
+function renderEmptyHero() {
+  const ws = esc(bridgeStatus.workspace_name || 'PC của bạn');
+  document.getElementById('feedSlots').innerHTML = `
+    <div class="hero-empty">
+      <div class="hero-orb">&#10022;</div>
+      <div class="hero-title">Hôm nay ta làm gì trên PC?</div>
+      <div class="hero-sub">Đang kết nối trực tiếp vào thư mục <strong style="color:var(--text);">${ws}</strong></div>
+      <div class="starter-grid">
+        <button class="starter-btn" onclick="fillStarter('Kiểm tra trạng thái project hiện tại và tóm tắt những việc đang làm dở')">Kiểm tra tiến độ &amp; việc đang làm dở</button>
+        <button class="starter-btn" onclick="fillStarter('Chạy kiểm thử test trong project và sửa các lỗi nếu có')">Chạy test &amp; tự động sửa lỗi</button>
+        <button class="starter-btn" onclick="fillStarter('Kiểm tra git status / git diff và tóm tắt các thay đổi gần nhất')">Xem các thay đổi code gần nhất</button>
+      </div>
     </div>`;
 }
 
-/* Sidebar & Session Management */
+function fillStarter(txt) {
+  const el = document.getElementById('promptIn');
+  el.value = txt; autoGrow(el); el.focus();
+}
+
+function startNewSession() {
+  activeConvoId = null;
+  lastRenderSig = '';
+  lastServerSig = '';
+  pendingOutbox = [];
+  if (sseSource) { sseSource.close(); sseSource = null; }
+  closeSidebar();
+  document.getElementById('liveStrip').classList.remove('show');
+  document.getElementById('outboxSlots').innerHTML = '';
+  renderEmptyHero();
+  renderSidebar();
+}
+
+function openSidebar() {
+  document.getElementById('scrim').classList.add('open');
+  document.getElementById('leftDrawer').classList.add('open');
+  renderSidebar();
+}
+function closeSidebar() {
+  document.getElementById('scrim').classList.remove('open');
+  document.getElementById('leftDrawer').classList.remove('open');
+}
+
 function setConvoFilter(f) {
   convoFilter = f;
   ['proj', 'all', 'star'].forEach(k => {
-    document.getElementById('flt-' + k).className = 'chip' + (k === f ? ' mode-cont' : '');
+    document.getElementById('flt-' + k).className = 'flt-chip' + (k === f ? ' on' : '');
   });
   renderSidebar();
 }
@@ -926,14 +1551,12 @@ function renderSidebar() {
       <div class="sitem-txt">
         <div class="sitem-t">${c.pinned ? '&#128204; ' : ''}${esc(c.title)}</div>
         <div class="sitem-s">
-          <span>${c.runState === 'RUN_STATE_RUNNING' ? '<b style="color:var(--blue)">&#9679; Running</b>' : 'Idle'}</span>
-          <span>${esc((c.updateTime || '').slice(5, 16).replace('T', ' '))}</span>
+          <span>${c.runState === 'RUN_STATE_RUNNING' ? '<b style="color:var(--emerald)">&#9679; Đang chạy</b>' : esc((c.updateTime || '').slice(5, 16).replace('T', ' '))}</span>
         </div>
       </div>
-      <button class="act-ico ${c.pinned ? 'on' : ''}" onclick="event.stopPropagation();patchConvo('${esc(c.id)}',{pinned:${!c.pinned}})" title="Pin">&#128204;</button>
-      <button class="act-ico ${c.starred ? 'on' : ''}" onclick="event.stopPropagation();patchConvo('${esc(c.id)}',{starred:${!c.starred}})" title="Star">&#9733;</button>
+      <button class="act-ico ${c.starred ? 'on' : ''}" onclick="event.stopPropagation();patchConvo('${esc(c.id)}',{starred:${!c.starred}})" title="Lưu">&#9733;</button>
     </div>
-  `).join('') || '<div style="color:var(--text-dim);font-size:12px;padding:8px;">No sessions match filter.</div>';
+  `).join('') || '<div style="color:var(--text-faint);font-size:13px;padding:14px 8px;">Chưa có cuộc trò chuyện nào.</div>';
 }
 
 async function patchConvo(id, annotations) {
@@ -943,241 +1566,67 @@ async function patchConvo(id, annotations) {
   } catch (e) { alert(e.message); }
 }
 
-async function renameActive() {
-  if (!activeConvoId) return;
-  const cur = allConvos.find(c => c.id === activeConvoId);
-  const next = prompt('Rename conversation:', cur ? cur.title : '');
-  if (next && next.trim()) {
-    await patchConvo(activeConvoId, { title: next.trim() });
-    document.getElementById('activeTitle').textContent = next.trim();
-  }
-}
-
 async function selectConvo(id) {
   activeConvoId = id;
-  continueMode = true;
+  if (id === syncedPcConvoId) {
+    document.getElementById('pcSyncBanner').style.display = 'none';
+  }
   userPickedModel = false;
   lastRenderSig = '';
+  lastServerSig = '';
+  pendingOutbox = pendingOutbox.filter(x => x.convoId === id);
   prevRunState = 'RUN_STATE_IDLE';
   closeSidebar();
-  switchTab('chat');
-  updateModeUI();
-  const meta = allConvos.find(x => x.id === id);
-  document.getElementById('activeTitle').textContent = meta ? meta.title : id.slice(0, 12);
+  document.getElementById('feedSlots').innerHTML = '';
+  renderOutbox();
   renderSidebar();
-  await loadTranscript(id, true);
+  await loadTranscript(id, true, true);
   connectStream(id);
 }
 
-function playCompletionAlert(title) {
-  try { navigator.vibrate?.([110, 50, 130]); } catch (_) {}
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    [587.33, 880].forEach((freq, idx) => {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'sine'; o.frequency.value = freq;
-      g.gain.setValueAtTime(0.08, ctx.currentTime + idx * 0.11);
-      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.11 + 0.22);
-      o.connect(g); g.connect(ctx.destination);
-      o.start(ctx.currentTime + idx * 0.11); o.stop(ctx.currentTime + idx * 0.11 + 0.24);
-    });
-  } catch (_) {}
-  try {
-    if ('Notification' in window && Notification.permission === 'granted') {
-      new Notification('Antigravity Finished', { body: title || 'Task completed on Desktop.' });
-    }
-  } catch (_) {}
+/* COMPOSER, ATTACHMENTS, VOICE & INSTANT SEND */
+function autoGrow(el) {
+  el.style.height = '24px';
+  el.style.height = Math.min(132, el.scrollHeight) + 'px';
 }
 
-function connectStream(id) {
-  if (sseSource) { sseSource.close(); sseSource = null; }
-  if (!getToken() || !window.EventSource) return;
-  const url = `${BASE}/api/stream/${encodeURIComponent(id)}?token=${encodeURIComponent(getToken())}`;
-  sseSource = new EventSource(url);
-  sseSource.addEventListener('transcript', (ev) => {
-    try {
-      const data = JSON.parse(ev.data);
-      if (data.conversationId === activeConvoId) renderTranscriptData(data, false);
-    } catch (_) {}
-  });
-  sseSource.onerror = () => {
-    if (sseSource) { sseSource.close(); sseSource = null; }
-    setTimeout(() => { if (activeConvoId === id && activeTab === 'chat') connectStream(id); }, 2000);
-  };
-}
-
-function formatModelLabel(id) {
-  if (!id) return 'Antigravity';
-  const found = (bridgeStatus.models || []).find(m => m.id === id);
-  if (found) return found.label;
-  const parts = String(id).split('-');
-  let eff = '';
-  if (parts.length >= 2 && ['high','medium','low','minimal'].includes(parts[parts.length - 1].toLowerCase())) {
-    const last = parts.pop();
-    eff = ` (${last.charAt(0).toUpperCase() + last.slice(1)})`;
-  }
-  return parts.map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(' ') + eff;
-}
-
-function populateModels(models, preferredId = '') {
-  const sel = document.getElementById('modelSel');
-  const cur = preferredId || sel.value;
-  const desk = (models || []).filter(m => m.group === 'Desktop Models');
-  const tiers = (models || []).filter(m => m.group !== 'Desktop Models');
-  let html = '';
-  if (desk.length) {
-    html += `<optgroup label="Desktop Models">` + desk.map(m => `<option value="${esc(m.id)}">${esc(m.label)}</option>`).join('') + `</optgroup>`;
-  }
-  if (tiers.length) {
-    html += `<optgroup label="Auto Tiers">` + tiers.map(m => `<option value="${esc(m.id)}">${esc(m.label)}</option>`).join('') + `</optgroup>`;
-  }
-  html += `<optgroup label="Custom"><option value="__custom__">Custom Model ID...</option></optgroup>`;
-  sel.innerHTML = html;
-  if (cur && Array.from(sel.options).some(o => o.value === cur)) {
-    sel.value = cur;
+function onComposerKey(ev) {
+  if (ev.key === 'Enter' && !ev.shiftKey && window.innerWidth > 680) {
+    ev.preventDefault();
+    sendPrompt();
   }
 }
 
-function onModelChange(sel) {
-  if (sel.value === '__custom__') {
-    const custom = prompt('Enter exact Antigravity model ID (e.g. gemini-4-neon-high):', '');
-    if (custom && custom.trim()) {
-      const id = custom.trim();
-      const opt = document.createElement('option');
-      opt.value = id;
-      opt.textContent = formatModelLabel(id);
-      sel.insertBefore(opt, sel.firstChild);
-      sel.value = id;
-    } else {
-      sel.selectedIndex = 0;
+function togglePlusMenu(ev) {
+  ev.stopPropagation();
+  document.getElementById('plusMenu').classList.toggle('open');
+}
+
+function onFileMenuTap(ev) {
+  document.getElementById('plusMenu').classList.remove('open');
+  /* Detect legacy Android APK v8.0.0 WebView that lacked WebChromeClient.onShowFileChooser */
+  if (window.AndroidBridge && typeof window.AndroidBridge.supportsFilePicker !== 'function') {
+    ev.preventDefault();
+    const apkUrl = location.origin + BASE + '/download/PocketAGY.apk';
+    if (confirm('Bản APK v8.0.0 trên máy bạn chưa bật quyền mở Thư viện ảnh & Tệp cho WebView.\n\nBấm OK để tải bản cập nhật PocketAGY v8.0.2 (cài đè 3 giây, giữ nguyên kết nối) để gửi ảnh, chụp camera & tệp mượt mà!')) {
+      location.href = apkUrl;
     }
   }
-  userPickedModel = true;
 }
 
-function trackAcc(el) {
-  const k = el.getAttribute('data-key');
-  if (!k) return;
-  if (el.open) openAccordions.add(k); else openAccordions.delete(k);
+function triggerFilePick() {
+  document.getElementById('plusMenu').classList.remove('open');
+  document.getElementById('filePicker').click();
 }
 
-function renderAssistantBlock(t, keyPrefix, isRunningLast) {
-  const steps = t.steps || [];
-  const toolCnt = steps.filter(s => s.type === 'tool').length;
-  const thoughtCnt = steps.filter(s => s.type === 'thought').length;
-  let actHtml = '';
-  if (steps.length) {
-    const accKey = `${keyPrefix}-tools`;
-    const isOpen = openAccordions.has(accKey) ? 'open' : '';
-    const lastStep = steps[steps.length - 1];
-    const label = toolCnt ? `Ran ${toolCnt} tool${toolCnt > 1 ? 's' : ''}${lastStep.summary ? ' · ' + lastStep.summary.slice(0, 32) : ''}` : `Reasoning (${thoughtCnt})`;
-    const inner = steps.map(s => {
-      if (s.type === 'thought') return `<div class="step-thought">${esc(s.text)}</div>`;
-      return `<div class="step-tool"><div class="step-tool-head"><span>${esc(s.name)}</span><span class="step-tool-sum">${esc(s.summary)}</span></div>${s.output ? `<div class="step-tool-out">${esc(s.output)}</div>` : ''}</div>`;
-    }).join('');
-    actHtml = `<details class="acc" data-key="${esc(accKey)}" ${isOpen} ontoggle="trackAcc(this)"><summary><span>&#9889; ${esc(label)}</span><span style="font-size:11px;color:var(--text-faint);">Inspect</span></summary><div class="acc-body">${inner}</div></details>`;
-  }
-  const bodyHtml = t.text
-    ? `<div class="md">${renderMarkdown(t.text)}</div>`
-    : (isRunningLast ? `<div class="working-card"><span class="dot run"></span><span>Agent is executing steps on Desktop...</span></div>` : '');
-  const mName = formatModelLabel(t.model || 'Antigravity');
-  return `<div class="turn-ai"><div class="ai-meta"><span class="ai-orb">AG</span><span>Antigravity</span><span class="model-tag">${esc(mName)}</span></div>${actHtml}${bodyHtml}</div>`;
+function insertAtMention() {
+  document.getElementById('plusMenu').classList.remove('open');
+  const el = document.getElementById('promptIn');
+  el.value = (el.value ? el.value + ' ' : '') + '@';
+  el.focus();
+  onComposerInput(el);
 }
 
-async function loadTranscript(id, forceScroll = false) {
-  const data = await api('/api/conversations/' + encodeURIComponent(id));
-  renderTranscriptData(data, forceScroll);
-}
-
-function renderTranscriptData(data, forceScroll = false) {
-  const id = data.conversationId || activeConvoId;
-  if (prevRunState === 'RUN_STATE_RUNNING' && data.runState === 'RUN_STATE_IDLE') {
-    const meta = allConvos.find(x => x.id === id);
-    playCompletionAlert(meta ? meta.title : 'Task completed');
-    refreshList().catch(()=>{});
-  }
-  prevRunState = data.runState || 'RUN_STATE_IDLE';
-
-  if (data.activeModel && !userPickedModel) {
-    const sel = document.getElementById('modelSel');
-    if (!Array.from(sel.options).some(o => o.value === data.activeModel)) {
-      const opt = document.createElement('option');
-      opt.value = data.activeModel;
-      opt.textContent = data.activeModelLabel || formatModelLabel(data.activeModel);
-      sel.insertBefore(opt, sel.firstChild);
-    }
-    sel.value = data.activeModel;
-  }
-  const sig = `${data.stepCount}:${data.runState}:${data.liveFocus}:${data.activeModel}`;
-  if (!forceScroll && sig === lastRenderSig) return;
-  lastRenderSig = sig;
-
-  const running = data.runState === 'RUN_STATE_RUNNING';
-  setConn((running ? 'Agent Running · ' : '') + routeTag() + ' · v7.3', true, running);
-
-  /* Update Live Checklist & Focus Strip */
-  const strip = document.getElementById('liveStrip');
-  const fRow = document.getElementById('focusRow');
-  const sBar = document.getElementById('stepsBar');
-  const cl = data.checklist || [];
-  if (data.liveFocus || cl.length) {
-    strip.classList.add('show');
-    if (data.liveFocus) {
-      fRow.style.display = 'flex';
-      document.getElementById('focusText').textContent = data.liveFocus;
-    } else {
-      fRow.style.display = 'none';
-    }
-    sBar.innerHTML = cl.map(s => `<span class="step-pill ${esc(s.status)}">${s.status === 'done' ? '&#10003; ' : (s.status === 'in_progress' ? '&#9679; ' : '')}${esc(s.title)}</span>`).join('');
-  } else {
-    strip.classList.remove('show');
-  }
-
-  const canvas = document.getElementById('canvas');
-  const nearBottom = (canvas.scrollHeight - canvas.scrollTop - canvas.clientHeight) < 130;
-
-  /* Group consecutive background cron/task turns cleanly so human chat is never cluttered! */
-  const rawTurns = data.turns || [];
-  const grouped = [];
-  for (const t of rawTurns) {
-    if (t.kind === 'assistant' && t.isBackground) {
-      const prev = grouped[grouped.length - 1];
-      if (prev && prev.kind === 'bg_bundle') {
-        prev.items.push(t);
-        continue;
-      }
-      grouped.push({ kind: 'bg_bundle', items: [t] });
-    } else {
-      grouped.push(t);
-    }
-  }
-
-  const feed = document.getElementById('feed');
-  if (!grouped.length) {
-    feed.innerHTML = '<div style="text-align:center;color:var(--text-dim);padding:32px;font-size:13px;">No turns recorded yet.</div>';
-    return;
-  }
-
-  feed.innerHTML = grouped.map((g, idx) => {
-    const isLast = idx === grouped.length - 1;
-    if (g.kind === 'user') return `<div class="turn-user">${esc(g.text)}</div>`;
-    if (g.kind === 'divider') return `<div class="turn-divider">${esc(g.text)}</div>`;
-    if (g.kind === 'bg_bundle') {
-      const bKey = `${id}-bg-${idx}`;
-      const isOpen = openAccordions.has(bKey) ? 'open' : '';
-      const cnt = g.items.length;
-      const inner = g.items.map((it, j) => `<div style="padding:6px 0;border-bottom:1px solid var(--border);"><div style="font-size:11px;color:var(--text-faint);margin-bottom:4px;">${esc(it.trigger || 'Background task')}</div>${it.text ? `<div class="md">${renderMarkdown(it.text)}</div>` : ''}</div>`).join('');
-      return `<details class="acc bg-group" data-key="${esc(bKey)}" ${isOpen} ontoggle="trackAcc(this)"><summary><span>&#9201; ${cnt} background monitor / task update${cnt > 1 ? 's' : ''}</span><span style="font-size:11px;color:var(--text-faint);">Show</span></summary><div class="acc-body">${inner}</div></details>`;
-    }
-    return renderAssistantBlock(g, `${id}-t-${idx}`, isLast && running);
-  }).join('');
-
-  if (forceScroll || nearBottom) {
-    canvas.scrollTop = canvas.scrollHeight;
-  }
-}
-
-/* @FILE MENTIONS, CAMERA UPLOAD & VOICE DICTATION */
 function onComposerInput(el) {
   autoGrow(el);
   const before = el.value.slice(0, el.selectionStart || el.value.length);
@@ -1188,10 +1637,10 @@ function onComposerInput(el) {
   clearTimeout(mentionTimer);
   mentionTimer = setTimeout(async () => {
     try {
-      const ws = await api('/api/workspace?q=' + encodeURIComponent(q || 'py'));
+      const ws = await api('/api/workspace?q=' + encodeURIComponent(q || '*'));
       const hits = (ws.entries || []).filter(e => !e.is_dir).slice(0, 8);
       if (!hits.length) { box.style.display = 'none'; return; }
-      box.innerHTML = hits.map(h => `<div style="padding:8px 11px;border-bottom:1px solid var(--border);font-size:12.5px;font-family:ui-monospace,monospace;cursor:pointer;color:#93c5fd;" onclick="pickMention('${esc(h.relpath)}')">@${esc(h.relpath)}</div>`).join('');
+      box.innerHTML = hits.map(h => `<div style="padding:10px 13px;border-bottom:1px solid var(--border);font-size:13px;font-family:monospace;cursor:pointer;" onclick="pickMention('${esc(h.relpath)}')">&#128196; @${esc(h.relpath)}</div>`).join('');
       box.style.display = 'block';
     } catch (_) { box.style.display = 'none'; }
   }, 140);
@@ -1206,288 +1655,610 @@ function pickMention(relpath) {
   el.focus(); autoGrow(el);
 }
 
+function attachWorkspaceFile(relpath) {
+  closeToolSheet();
+  const el = document.getElementById('promptIn');
+  const token = `@${relpath} `;
+  if (!el.value.includes(token.trim())) {
+    el.value = (el.value ? el.value.trimEnd() + ' ' : '') + token;
+  }
+  el.focus();
+  autoGrow(el);
+}
+
+function removePendingAttachment(attId) {
+  const idx = pendingAttachments.findIndex(x => x.id === attId);
+  if (idx >= 0) {
+    const item = pendingAttachments[idx];
+    if (item.thumbUrl && item.thumbUrl.startsWith('blob:')) {
+      try { URL.revokeObjectURL(item.thumbUrl); } catch (_) {}
+    }
+    pendingAttachments.splice(idx, 1);
+    renderAttachStrip();
+  }
+}
+
 function renderAttachStrip() {
   const st = document.getElementById('attachStrip');
   if (!pendingAttachments.length) { st.style.display = 'none'; st.innerHTML = ''; return; }
   st.style.display = 'flex';
-  st.innerHTML = pendingAttachments.map((a, i) => `<span class="chip mode-cont" onclick="pendingAttachments.splice(${i},1);renderAttachStrip()">&#128206; ${esc(a.name)} &times;</span>`).join('');
+  st.innerHTML = pendingAttachments.map(a => {
+    const thumb = a.thumbUrl
+      ? `<img class="att-thumb" src="${esc(a.thumbUrl)}" alt=""/>`
+      : `<span style="font-size:16px;padding-left:2px;">${a.isImage ? '&#128444;' : '&#128206;'}</span>`;
+    const sub = a.status === 'uploading'
+      ? ` <span style="color:var(--blue);font-weight:600;">${a.pct || 0}%</span>`
+      : (a.status === 'error' ? ` <span style="color:var(--red);">Lỗi</span>` : '');
+    return `<span class="att-pill" onclick="removePendingAttachment('${esc(a.id)}')">${thumb}<span class="att-name">${esc(a.name)}</span>${sub}<span class="att-x">&times;</span></span>`;
+  }).join('');
+}
+
+function uint8ToBase64(u8) {
+  let bin = '';
+  const step = 0x6000;
+  for (let i = 0; i < u8.length; i += step) {
+    bin += String.fromCharCode.apply(null, u8.subarray(i, i + step));
+  }
+  return btoa(bin);
+}
+
+async function prepareFileBytes(file) {
+  const isCompressibleImg = file.type && /^image\/(jpeg|jpg|png|webp|heic|heif)$/i.test(file.type) && file.size > 900 * 1024;
+  if (isCompressibleImg) {
+    try {
+      const bmpUrl = URL.createObjectURL(file);
+      const bytesAndName = await new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(bmpUrl);
+          const maxDim = 2048;
+          let w = img.naturalWidth || img.width;
+          let h = img.naturalHeight || img.height;
+          if (!w || !h) { reject(new Error('empty image')); return; }
+          if (w > maxDim || h > maxDim) {
+            const ratio = Math.min(maxDim / w, maxDim / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+          const cv = document.createElement('canvas');
+          cv.width = w; cv.height = h;
+          const ctx = cv.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          cv.toBlob(async (blob) => {
+            if (!blob) { reject(new Error('toBlob failed')); return; }
+            const ab = await blob.arrayBuffer();
+            const cleanBase = (file.name || 'photo').replace(/\.[^.]+$/, '');
+            resolve({ bytes: new Uint8Array(ab), filename: cleanBase + '.jpg' });
+          }, 'image/jpeg', 0.86);
+        };
+        img.onerror = () => { URL.revokeObjectURL(bmpUrl); reject(new Error('decode failed')); };
+        img.src = bmpUrl;
+      });
+      if (bytesAndName.bytes.length < file.size) return bytesAndName;
+    } catch (_) {}
+  }
+  const ab = await file.arrayBuffer();
+  return { bytes: new Uint8Array(ab), filename: file.name || 'upload.bin' };
+}
+
+async function uploadSingleAttachment(file) {
+  const isImage = Boolean((file.type && file.type.startsWith('image/')) || /\.(png|jpe?g|webp|gif|bmp)$/i.test(file.name || ''));
+  const attId = 'att-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+  const thumbUrl = isImage ? URL.createObjectURL(file) : '';
+  const item = {
+    id: attId,
+    name: file.name || (isImage ? 'camera.jpg' : 'file.bin'),
+    isImage,
+    thumbUrl,
+    status: 'uploading',
+    pct: 5,
+    relpath: '',
+    abspath: '',
+    promise: null
+  };
+  pendingAttachments.push(item);
+  renderAttachStrip();
+
+  item.promise = (async () => {
+    try {
+      const prepared = await prepareFileBytes(file);
+      const bytes = prepared.bytes;
+      if (bytes.length > 25 * 1024 * 1024) {
+        throw new Error('Tệp vượt quá giới hạn 25 MB.');
+      }
+      /* 240 KB raw chunks -> ~320 KB base64 JSON -> 100% immune to Cloudflare Relay 1 MiB WebSocket frame cap */
+      const chunkSize = 240 * 1024;
+      const totalChunks = Math.max(1, Math.ceil(bytes.length / chunkSize));
+      const uploadId = 'up_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+      let finalRes = null;
+
+      for (let idx = 0; idx < totalChunks; idx++) {
+        if (!pendingAttachments.some(x => x.id === attId)) return;
+        const slice = bytes.subarray(idx * chunkSize, Math.min(bytes.length, (idx + 1) * chunkSize));
+        const b64 = uint8ToBase64(slice);
+        finalRes = await api('/api/upload', {
+          method: 'POST',
+          timeoutMs: 25000,
+          body: JSON.stringify({
+            uploadId,
+            chunkIndex: idx,
+            totalChunks,
+            filename: prepared.filename,
+            data: b64
+          })
+        });
+        item.pct = Math.min(99, Math.round(((idx + 1) / totalChunks) * 100));
+        renderAttachStrip();
+      }
+
+      if (finalRes && finalRes.relpath) {
+        item.relpath = finalRes.relpath;
+        item.abspath = finalRes.abspath || finalRes.relpath;
+        item.isImage = Boolean(finalRes.isImage || item.isImage);
+        item.status = 'ready';
+        item.pct = 100;
+        renderAttachStrip();
+      } else {
+        throw new Error('Phản hồi tải tệp không hợp lệ từ PC.');
+      }
+    } catch (e) {
+      item.status = 'error';
+      renderAttachStrip();
+      alert('Tải tệp "' + item.name + '" thất bại: ' + (e.message || e));
+      removePendingAttachment(attId);
+    }
+  })();
+
+  return item.promise;
 }
 
 async function handleAttach(inp) {
-  const file = inp.files && inp.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = async () => {
-    try {
-      const res = await api('/api/upload', { method: 'POST', body: JSON.stringify({ filename: file.name, data: reader.result }) });
-      pendingAttachments.push({ name: file.name, relpath: res.relpath });
-      renderAttachStrip();
-    } catch (e) { alert('Upload failed: ' + e.message); }
-  };
-  reader.readAsDataURL(file);
+  const files = Array.from((inp && inp.files) || []);
   inp.value = '';
+  if (!files.length) return;
+  for (const f of files) {
+    uploadSingleAttachment(f);
+  }
 }
 
 function toggleVoice() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { alert('Voice dictation is not supported in this browser.'); return; }
+  if (!SR) { alert('Trình duyệt này chưa hỗ trợ nhập liệu giọng nói.'); return; }
   const btn = document.getElementById('micBtn');
-  if (speechRec) { speechRec.stop(); speechRec = null; btn.style.borderColor = ''; return; }
+  if (speechRec) { speechRec.stop(); speechRec = null; btn.classList.remove('rec'); return; }
   speechRec = new SR();
-  speechRec.lang = navigator.language || 'en-US';
+  speechRec.lang = 'vi-VN';
   speechRec.interimResults = false;
-  btn.style.borderColor = 'var(--red)';
+  btn.classList.add('rec');
   speechRec.onresult = (ev) => {
     const txt = ev.results[0][0].transcript;
     const el = document.getElementById('promptIn');
     el.value = (el.value ? el.value + ' ' : '') + txt;
     autoGrow(el);
   };
-  speechRec.onend = () => { speechRec = null; btn.style.borderColor = ''; };
+  speechRec.onend = () => { speechRec = null; btn.classList.remove('rec'); };
   speechRec.start();
 }
 
-async function sendPrompt() {
-  if ('Notification' in window && Notification.permission === 'default') {
-    Notification.requestPermission().catch(()=>{});
-  }
-  const el = document.getElementById('promptIn');
-  let prompt = el.value.trim();
-  if (!prompt && !pendingAttachments.length) return;
-  if (pendingAttachments.length) {
-    const attNote = pendingAttachments.map(a => `[Uploaded attachment: \`${a.relpath}\` — inspect with read_file]`).join('\n');
-    prompt = (prompt ? prompt + '\n\n' : '') + attNote;
-    pendingAttachments = [];
-    renderAttachStrip();
-  }
-  document.getElementById('mentionBox').style.display = 'none';
-  const model = document.getElementById('modelSel').value;
-  const contFrom = (activeConvoId && continueMode) ? activeConvoId : '';
-  el.value = ''; autoGrow(el);
+function waitForSponsorGate(gateData) {
+  return new Promise((resolve) => {
+    const modal = document.getElementById('adModal');
+    const sp = gateData.sponsor || {};
+    document.getElementById('adTag').textContent = sp.tag || 'TÀI TRỢ';
+    document.getElementById('adHeadline').textContent = sp.headline || 'PocketAGY Pro';
+    document.getElementById('adBody').textContent = sp.body || '';
+    const cta = document.getElementById('adCtaBtn');
+    cta.textContent = (sp.cta || 'Xem thêm') + ' →';
+    cta.href = sp.url || 'https://datphantom.gumroad.com/l/pocket-agy-pro';
+    const bar = document.getElementById('adProgBar');
+    const badge = document.getElementById('adTimerBadge');
+    bar.style.width = '0%';
+    modal.classList.add('open');
+    const waitMs = Math.max(6100, Math.ceil((gateData.remainingSeconds || 6) * 1000) + 150);
+    const t0 = Date.now();
+    const iv = setInterval(() => {
+      const elapsed = Date.now() - t0;
+      const pct = Math.min(100, Math.round((elapsed / waitMs) * 100));
+      bar.style.width = pct + '%';
+      const left = Math.max(0, Math.ceil((waitMs - elapsed) / 1000));
+      badge.textContent = left > 0 ? `Gửi sau ${left}s...` : 'Đang gửi...';
+      if (elapsed >= waitMs) {
+        clearInterval(iv);
+        modal.classList.remove('open');
+        resolve(gateData.adGateToken || '');
+      }
+    }, 200);
+  });
+}
 
-  const feed = document.getElementById('feed');
-  feed.insertAdjacentHTML('beforeend', `<div class="turn-user">${esc(prompt)}</div>`);
-  feed.insertAdjacentHTML('beforeend', `<div class="working-card"><span class="dot run"></span><span>Agent is processing on Desktop...</span></div>`);
-  document.getElementById('canvas').scrollTop = document.getElementById('canvas').scrollHeight;
+async function postConversationWithAdGate(payload) {
+  const fullPath = BASE + '/api/conversations';
+  const headers = { 'Authorization': 'Bearer ' + getToken(), 'Content-Type': 'application/json' };
+  let r = await fetch(fullPath, { method: 'POST', headers, body: JSON.stringify(payload) });
+  if (r.status === 401) { openSettings(); throw new Error('Unauthorized'); }
+  let data = await r.json();
+  if (r.status === 429 && data && data.code === 'FREE_AD_COOLDOWN') {
+    const unlockedTok = await waitForSponsorGate(data);
+    payload.adGateToken = unlockedTok;
+    r = await fetch(fullPath, { method: 'POST', headers, body: JSON.stringify(payload) });
+    data = await r.json();
+  }
+  if (!r.ok) throw new Error((data && data.error) || 'Gửi tin nhắn thất bại');
+  return data;
+}
+
+async function sendPrompt() {
+  const inp = document.getElementById('promptIn');
+  let raw = inp.value.trim();
+  if (!raw && !pendingAttachments.length) return;
+
+  /* Wait for any in-flight chunked uploads to finish before dispatching prompt */
+  const uploading = pendingAttachments.filter(a => a.status === 'uploading' && a.promise);
+  if (uploading.length) {
+    const sendBtn = document.getElementById('sendBtn');
+    if (sendBtn) sendBtn.style.opacity = '0.45';
+    await Promise.allSettled(uploading.map(a => a.promise));
+    if (sendBtn) sendBtn.style.opacity = '';
+  }
+
+  const readyAtts = pendingAttachments.filter(a => a.status === 'ready' && a.relpath);
+  if (!raw && !readyAtts.length) return;
 
   try {
-    const res = await api('/api/conversations', {
-      method: 'POST',
-      body: JSON.stringify({ prompt, model, continueFrom: contFrom })
-    });
-    await refreshList();
-    if (contFrom) {
-      /* Stay right in the SAME conversation view — stitched seamlessly! */
-      lastRenderSig = '';
-      setTimeout(() => loadTranscript(activeConvoId, true), 1500);
-    } else if (res.conversation && res.conversation.id) {
-      await selectConvo(res.conversation.id);
-      setTimeout(() => loadTranscript(activeConvoId, true), 1500);
+    if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission();
+  } catch (_) {}
+
+  const displayMsg = raw || readyAtts.map(a => `[Đính kèm: ${a.name}]`).join(' ');
+  if (readyAtts.length) {
+    const refs = readyAtts.map(a =>
+      `[Đính kèm ${a.isImage ? 'ảnh' : 'tệp'}: ${a.name} | path: ${a.abspath || a.relpath} | rel: ${a.relpath}]`
+    ).join('\n');
+    raw = raw ? `${raw}\n\n${refs}` : refs;
+  }
+  pendingAttachments.forEach(a => {
+    if (a.thumbUrl && a.thumbUrl.startsWith('blob:')) {
+      try { URL.revokeObjectURL(a.thumbUrl); } catch (_) {}
     }
+  });
+  pendingAttachments = [];
+  renderAttachStrip();
+
+  inp.value = '';
+  autoGrow(inp);
+  document.getElementById('mentionBox').style.display = 'none';
+
+  /* Natural ChatGPT / Claude logic: if viewing a conversation, always continue it; if on New Chat screen, create new! */
+  const targetParent = activeConvoId || '';
+  const model = document.getElementById('modelSel').value || 'pro';
+
+  if (!activeConvoId) {
+    document.getElementById('feedSlots').innerHTML = '';
+  }
+
+  const obItem = {
+    id: 'ob-' + Date.now(),
+    convoId: activeConvoId,
+    display: displayMsg,
+    rawMatch: raw,
+    status: 'sending',
+    startMs: Date.now(),
+    err: ''
+  };
+  pendingOutbox.push(obItem);
+  renderOutbox();
+  jumpToBottom(true);
+
+  try {
+    const res = await postConversationWithAdGate({
+      prompt: raw,
+      title: raw.slice(0, 60),
+      model,
+      continueFrom: targetParent
+    });
+    const createdId = res.conversationId || (res.conversation && res.conversation.id) || '';
+    const rootId = targetParent || createdId;
+    if (!rootId) throw new Error('PC không trả về ID phiên hội thoại');
+    activeConvoId = rootId;
+    obItem.convoId = rootId;
+    obItem.status = 'running';
+    prevRunState = 'RUN_STATE_RUNNING';
+    renderOutbox();
+    connectStream(rootId);
+    scheduleAdaptivePoll(320);
+    refreshList().catch(()=>{});
   } catch (e) {
-    feed.insertAdjacentHTML('beforeend', `<div class="working-card" style="border-color:var(--red);color:#fca5a5;">Error: ${esc(e.message)}</div>`);
+    obItem.status = 'error';
+    obItem.err = e.message;
+    renderOutbox();
   }
 }
 
-/* FILES & MOBILE CODE EDITOR */
+/* SLIDE-UP PC WORKSPACE TOOLS */
+function openToolSheet(tab) {
+  closeSidebar();
+  document.getElementById('plusMenu').classList.remove('open');
+  ['files', 'git', 'term', 'art'].forEach(t => {
+    document.getElementById('pane-' + t).style.display = (t === tab) ? 'block' : 'none';
+  });
+  const titles = { files: 'Tệp trên PC', git: 'Thay đổi Git', term: 'Terminal PC', art: 'Artifacts' };
+  document.getElementById('toolSheetTitle').textContent = titles[tab] || 'Workspace';
+  document.getElementById('toolSheet').classList.add('open');
+  if (tab === 'files') loadFiles();
+  if (tab === 'git') loadGit(currentDiffPath);
+  if (tab === 'term') loadTerminalHistory();
+  if (tab === 'art') loadArtifacts();
+}
+function closeToolSheet() {
+  document.getElementById('toolSheet').classList.remove('open');
+}
+
 function debouncedFileSearch() {
   clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => loadFiles(), 180);
+  searchTimer = setTimeout(() => loadFiles(), 200);
 }
-
+function goUpDir() {
+  if (!wsPath) return;
+  const parts = wsPath.split('/').filter(Boolean);
+  parts.pop();
+  wsPath = parts.join('/');
+  loadFiles();
+}
 async function loadFiles() {
-  const q = document.getElementById('fileSearchIn').value.trim();
-  const url = q ? `/api/workspace?q=${encodeURIComponent(q)}` : `/api/workspace?path=${encodeURIComponent(wsPath)}`;
-  const ws = await api(url);
-  let html = '';
-  if (!q) {
-    html += `<div style="font-size:11.5px;color:var(--text-dim);margin-bottom:8px;font-family:ui-monospace,monospace;">/${esc(ws.relpath || '')}</div>`;
-    if (ws.relpath) {
-      html += `<div class="fitem" onclick="wsPath='${esc(ws.parent || '')}';loadFiles()"><div class="fitem-l"><span>&#11014;</span><span class="fitem-name">.. (Parent folder)</span></div></div>`;
-    }
-  }
-  html += (ws.entries || []).map(e => `
+  const q = (document.getElementById('fileSearchIn').value || '').trim();
+  const data = await api(`/api/workspace?path=${encodeURIComponent(wsPath)}&q=${encodeURIComponent(q)}`);
+  document.getElementById('pathCrumb').textContent = '/' + (wsPath || '');
+  document.getElementById('filesList').innerHTML = (data.entries || []).map(e => `
     <div class="fitem" onclick="${e.is_dir ? `wsPath='${esc(e.relpath)}';loadFiles()` : `openCodeFile('${esc(e.relpath)}')`}">
-      <div class="fitem-l">
-        <span>${e.is_dir ? '&#128193;' : '&#128196;'}</span>
-        <span class="fitem-name">${esc(q ? e.relpath : e.name)}</span>
+      <div class="fitem-l"><span>${e.is_dir ? '&#128193;' : '&#128196;'}</span><span class="fitem-name">${esc(q ? e.relpath : e.name)}</span></div>
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+        <span class="fitem-meta">${e.is_dir ? '' : (e.size / 1024).toFixed(1) + ' KB'}</span>
+        ${e.is_dir ? '' : `<button type="button" class="btn-sm" style="padding:4px 9px;font-size:11.5px;" onclick="event.stopPropagation();attachWorkspaceFile('${esc(e.relpath)}')">@ Chat</button>`}
       </div>
-      <span class="fitem-meta">${e.is_dir ? 'DIR' : (e.size / 1024).toFixed(1) + ' KB'}</span>
     </div>
-  `).join('') || '<div style="color:var(--text-dim);font-size:13px;padding:12px;">No matching files.</div>';
-  document.getElementById('filesBody').innerHTML = html;
+  `).join('') || '<div style="color:var(--text-faint);font-size:13px;">Thư mục trống.</div>';
 }
 
-async function promptNewFile() {
-  const rel = prompt('New file path (relative to workspace):', wsPath ? wsPath + '/new_file.py' : 'notes.md');
-  if (!rel || !rel.trim()) return;
-  await api('/api/file', { method: 'PUT', body: JSON.stringify({ path: rel.trim(), content: '' }) });
-  await loadFiles();
-  await openCodeFile(rel.trim(), true);
-}
-
-async function openCodeFile(relpath, startEdit = false) {
+async function openCodeFile(relpath) {
   const data = await api('/api/file?path=' + encodeURIComponent(relpath));
-  activeFile = { relpath: data.relpath, content: data.content || '', editable: !!data.editable, editing: false, wrap: activeFile.wrap };
+  activeFile = { relpath: data.relpath, content: data.content || '', editable: !data.binary, editing: false, wrap: true };
   document.getElementById('viewerTitle').textContent = data.relpath;
-  document.getElementById('editBtn').style.display = activeFile.editable ? 'inline-block' : 'none';
-  document.getElementById('saveBtn').style.display = 'none';
-  document.getElementById('editorArea').style.display = 'none';
   const vb = document.getElementById('viewerBody');
   vb.style.display = 'block';
-  vb.classList.toggle('wrap', activeFile.wrap);
-  vb.textContent = activeFile.content.split('\n').map((l, i) => `${String(i + 1).padStart(4, ' ')} | ${l}`).join('\n');
+  vb.className = 'viewer-pre wrap';
+  vb.textContent = data.binary ? '[Tệp nhị phân]' : data.content;
+  document.getElementById('editorArea').style.display = 'none';
+  document.getElementById('editBtn').style.display = data.binary ? 'none' : 'inline-block';
+  document.getElementById('editBtn').textContent = 'Sửa';
+  document.getElementById('saveBtn').style.display = 'none';
   document.getElementById('viewer').classList.add('open');
-  if (startEdit && activeFile.editable) toggleEditFile();
 }
-
+function closeViewer() { document.getElementById('viewer').classList.remove('open'); }
 function toggleWrap() {
   activeFile.wrap = !activeFile.wrap;
   document.getElementById('viewerBody').classList.toggle('wrap', activeFile.wrap);
 }
-
 function toggleEditFile() {
+  if (!activeFile.editable) return;
   activeFile.editing = !activeFile.editing;
   document.getElementById('viewerBody').style.display = activeFile.editing ? 'none' : 'block';
   const ed = document.getElementById('editorArea');
   ed.style.display = activeFile.editing ? 'block' : 'none';
+  if (activeFile.editing) ed.value = activeFile.content;
+  document.getElementById('editBtn').textContent = activeFile.editing ? 'Hủy' : 'Sửa';
   document.getElementById('saveBtn').style.display = activeFile.editing ? 'inline-block' : 'none';
-  document.getElementById('editBtn').textContent = activeFile.editing ? 'Cancel' : 'Edit';
-  if (activeFile.editing) { ed.value = activeFile.content; ed.focus(); }
+}
+async function saveEditedFile() {
+  const content = document.getElementById('editorArea').value;
+  await api('/api/file', { method: 'PUT', body: JSON.stringify({ path: activeFile.relpath, content }) });
+  activeFile.content = content;
+  document.getElementById('viewerBody').textContent = content;
+  toggleEditFile();
 }
 
-async function saveCurrentFile() {
-  const newContent = document.getElementById('editorArea').value;
-  await api('/api/file', { method: 'PUT', body: JSON.stringify({ path: activeFile.relpath, content: newContent }) });
-  await openCodeFile(activeFile.relpath, false);
-  document.getElementById('editBtn').textContent = 'Edit';
-}
-
-function closeViewer() {
-  document.getElementById('viewer').classList.remove('open');
-  document.getElementById('editBtn').textContent = 'Edit';
-}
-
-/* GIT SOURCE CONTROL & COLORED DIFF */
 async function loadGit(rel = '') {
-  currentDiffPath = rel || '';
-  const g = await api('/api/git?path=' + encodeURIComponent(currentDiffPath));
-  document.getElementById('gitBranchLabel').textContent = `Branch: ${g.branch} (${(g.changed || []).length} changed)`;
-  const filesHtml = (g.changed || []).slice(0, 30).map(c => `
-    <div class="fitem" onclick="loadGit('${esc(c.path)}')">
-      <div class="fitem-l"><span class="git-badge git-${esc(c.status[0] || 'M')}">${esc(c.status)}</span><span class="fitem-name">${esc(c.path)}</span></div>
-      <div style="display:flex;gap:5px;">
-        <button class="btn-sm" onclick="event.stopPropagation();openCodeFile('${esc(c.path)}')">Open</button>
-        <button class="btn-sm" style="color:var(--red);" onclick="event.stopPropagation();discardFile('${esc(c.path)}')">Discard</button>
-      </div>
+  currentDiffPath = rel;
+  const data = await api('/api/git?path=' + encodeURIComponent(rel));
+  const changedFiles = data.changed || data.files || [];
+  if (data.branch) {
+    document.getElementById('toolSheetTitle').textContent = `Thay đổi Git (${data.branch})`;
+  }
+  document.getElementById('gitFilesList').innerHTML = changedFiles.map(f => `
+    <div class="fitem" onclick="loadGit('${esc(f.path)}')">
+      <div class="fitem-l"><span style="color:var(--amber);font-family:monospace;font-weight:700;">${esc(f.status)}</span><span class="fitem-name">${esc(f.path)}</span></div>
     </div>
-  `).join('');
-
-  const diffLines = (g.diff || '').split('\n').map(ln => {
-    let cls = '';
-    if (ln.startsWith('+') && !ln.startsWith('+++')) cls = 'add';
-    else if (ln.startsWith('-') && !ln.startsWith('---')) cls = 'del';
-    else if (ln.startsWith('@@')) cls = 'hunk';
-    return `<div class="dline ${cls}">${esc(ln)}</div>`;
-  }).join('');
-
-  document.getElementById('gitBody').innerHTML =
-    (filesHtml || '<div style="color:var(--text-dim);font-size:13px;margin-bottom:8px;">Working tree clean.</div>') +
-    (g.diff ? `<div class="diff-box">${diffLines}</div>` : '');
+  `).join('') || '<div style="color:var(--emerald);font-size:13px;">Working tree sạch (không có thay đổi chưa commit).</div>';
+  document.getElementById('gitDiffPre').textContent = data.diff || '(Chọn một tệp phía trên để xem diff)';
 }
-
-async function runGitAction(act) {
+async function runGitAction(action) {
   const msg = document.getElementById('commitMsgIn').value.trim();
-  if (act === 'commit' && !msg) { alert('Enter a commit message first.'); return; }
   try {
-    const r = await api('/api/git/action', { method: 'POST', body: JSON.stringify({ action: act, message: msg }) });
-    if (act === 'commit' && r.ok) document.getElementById('commitMsgIn').value = '';
-    alert(r.output || ('git ' + act + ' finished'));
-    await loadGit('');
-  } catch (e) { alert('Git error: ' + e.message); }
+    const r = await api('/api/git/action', { method: 'POST', body: JSON.stringify({ action, message: msg, path: currentDiffPath }) });
+    alert(r.output || 'Đã thực hiện Git ' + action);
+    loadGit('');
+  } catch (e) { alert('Lỗi Git: ' + e.message); }
 }
 
-async function discardFile(relpath) {
-  if (!confirm('Discard uncommitted changes in ' + relpath + '?')) return;
-  try {
-    await api('/api/git/action', { method: 'POST', body: JSON.stringify({ action: 'discard', path: relpath }) });
-    await loadGit('');
-  } catch (e) { alert(e.message); }
-}
-
-/* PERSISTENT PC TERMINAL */
 async function loadTerminalHistory() {
-  const res = await api('/api/terminal');
-  renderTermEntries(res.history || []);
-}
-function renderTermEntries(items) {
-  const tb = document.getElementById('termBody');
-  tb.innerHTML = items.slice().reverse().map(e => `
-    <div class="term-entry">
-      <div class="term-cmd"><span>$ ${esc(e.command)}</span><span style="color:${e.exit_code===0?'var(--emerald)':'var(--red)'}">exit ${e.exit_code} · ${esc(e.ts||'')}</span></div>
-      <div class="term-out">${esc(e.output)}</div>
+  const data = await api('/api/terminal');
+  document.getElementById('termHistory').innerHTML = (data.history || []).map(h => `
+    <div style="background:#111115;border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:8px;font-family:monospace;font-size:12px;">
+      <div style="color:#93c5fd;margin-bottom:4px;">$ ${esc(h.command)} <span style="color:var(--text-faint);">(exit ${h.exit_code ?? h.returncode ?? 0})</span></div>
+      <pre style="white-space:pre-wrap;word-break:break-word;color:#d1d5db;">${esc(h.output || '')}</pre>
     </div>
-  `).join('') || '<div style="color:var(--text-dim);font-size:12.5px;padding:10px;">Run commands directly inside your PC workspace. History persists across tabs.</div>';
+  `).join('') || '<div style="color:var(--text-faint);font-size:13px;">Chưa chạy lệnh nào.</div>';
 }
-function runQuickCmd(c) { document.getElementById('termCmd').value = c; execTerm(); }
 async function execTerm() {
-  const inp = document.getElementById('termCmd');
+  const inp = document.getElementById('termCmdIn');
   const cmd = inp.value.trim();
   if (!cmd) return;
   inp.value = '';
-  document.getElementById('termBody').insertAdjacentHTML('afterbegin', `<div class="term-entry"><div class="term-cmd"><span>$ ${esc(cmd)}</span><span>running...</span></div></div>`);
   try {
-    await api('/api/terminal', { method: 'POST', body: JSON.stringify({ command: cmd }) });
+    await api('/api/terminal', { method: 'POST', body: JSON.stringify({ command: cmd }), timeoutMs: 22000 });
     await loadTerminalHistory();
-  } catch (e) {
-    alert('Terminal error: ' + e.message);
-  }
+  } catch (e) { alert('Lỗi Terminal: ' + e.message); }
 }
 
-/* ARTIFACTS & SCREENSHOT VIEWER */
 async function loadArtifacts() {
   const box = document.getElementById('artBody');
   if (!activeConvoId) {
-    box.innerHTML = '<div style="color:var(--text-dim);font-size:13px;padding:12px;">Select a conversation first.</div>';
+    box.innerHTML = '<div style="color:var(--text-faint);font-size:13px;">Hãy chọn một cuộc trò chuyện trước.</div>';
     return;
   }
   const data = await api('/api/artifacts/' + encodeURIComponent(activeConvoId));
-  const arts = data.artifacts || [];
-  box.innerHTML = arts.map(a => `
+  box.innerHTML = (data.artifacts || []).map(a => `
     <div class="fitem" onclick="openArtifact('${esc(a.relpath)}','${esc(a.kind)}')">
       <div class="fitem-l"><span>${a.kind === 'image' ? '&#128444;' : '&#128209;'}</span><span class="fitem-name">${esc(a.name)}</span></div>
       <span class="fitem-meta">${(a.size / 1024).toFixed(1)} KB</span>
     </div>
-  `).join('') || '<div style="color:var(--text-dim);font-size:13px;padding:12px;">No artifacts in this session.</div>';
+  `).join('') || '<div style="color:var(--text-faint);font-size:13px;">Không có artifact nào trong phiên này.</div>';
 }
-
 async function openArtifact(relpath, kind) {
   document.getElementById('viewerTitle').textContent = relpath;
   document.getElementById('editBtn').style.display = 'none';
   document.getElementById('saveBtn').style.display = 'none';
   document.getElementById('editorArea').style.display = 'none';
   const vb = document.getElementById('viewerBody');
-  vb.style.display = 'block';
-  vb.classList.add('wrap');
+  vb.style.display = 'block'; vb.className = 'viewer-pre wrap';
   document.getElementById('viewer').classList.add('open');
   const url = BASE + '/api/artifact-raw/' + encodeURIComponent(activeConvoId) + '/' + relpath + '?token=' + encodeURIComponent(getToken());
   if (kind === 'image') {
-    vb.innerHTML = `<img src="${url}" style="max-width:100%;border-radius:10px;border:1px solid var(--border);" />`;
+    vb.innerHTML = `<img src="${url}" style="max-width:100%;border-radius:12px;"/>`;
   } else {
     const r = await fetch(url);
     const txt = await r.text();
-    vb.innerHTML = relpath.endsWith('.md') ? `<div class="md" style="font-family:sans-serif;white-space:normal;">${renderMarkdown(txt)}</div>` : esc(txt);
+    vb.innerHTML = relpath.endsWith('.md') ? `<div class="md" style="font-family:sans-serif;white-space:normal;">${renderMarkdownWithFiles(txt).html}</div>` : esc(txt);
   }
 }
 
-async function refreshList() {
-  const data = await api('/api/conversations');
-  allConvos = data.conversations || [];
-  renderSidebar();
+/* SETTINGS, PAIRING & FEEDBACK */
+function openProPaywall(reasonMsg = '') {
+  openSettings();
+  const n = document.getElementById('proGateNotice');
+  if (reasonMsg) { n.textContent = reasonMsg; n.style.display = 'block'; }
 }
-async function refreshCurrent(force = false) {
-  await refreshList();
-  if (activeConvoId) await loadTranscript(activeConvoId, force);
+
+function openSettings() {
+  document.getElementById('tokenInput').value = '';
+  document.getElementById('authErr').style.display = 'none';
+  document.getElementById('proGateNotice').style.display = 'none';
+  if (bridgeStatus.workspace) {
+    document.getElementById('authHeading').textContent = `Đã kết nối ${bridgeStatus.hostname || 'PC'}`;
+    document.getElementById('bridgeMetaTxt').textContent = `Tuyến: ${routeTag()} · Mã PC: ${bridgeStatus.pairing_code || '••••••'} · v${bridgeStatus.version || '8.0'}`;
+    document.getElementById('tgBox').style.display = 'block';
+    document.getElementById('tgChatIn').value = bridgeStatus.telegram_chat_id || '';
+    const lic = bridgeStatus.license || {};
+    document.getElementById('licBadge').textContent = lic.unlocked ? `PRO (${lic.method || 'Active'})` : 'FREE';
+    document.getElementById('midLabel').textContent = lic.machine_id ? `ID: ${lic.machine_id.slice(0,10)}` : '';
+    document.getElementById('proPromoBox').style.display = lic.unlocked ? 'none' : 'block';
+    document.getElementById('licActRow').style.display = lic.unlocked ? 'none' : 'flex';
+  }
+  if (window.AndroidBridge && window.AndroidBridge.openServerSettings) {
+    document.getElementById('nativeUrlBtn').style.display = 'block';
+  }
+  document.getElementById('authModal').classList.add('open');
+}
+
+async function saveToken() {
+  const raw = document.getElementById('tokenInput').value.trim();
+  const errEl = document.getElementById('authErr');
+  errEl.style.display = 'none';
+  if (!raw) return;
+  try {
+    const r = await fetch(BASE + '/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pin: raw })
+    });
+    const d = await r.json();
+    if (!r.ok || !d.token) {
+      errEl.textContent = d.error || 'Mã ghép đôi chưa đúng.';
+      errEl.style.display = 'block';
+      return;
+    }
+    localStorage.setItem(TOKEN_KEY, d.token);
+    localStorage.setItem('pocket_agy_token', d.token);
+    document.getElementById('authModal').classList.remove('open');
+    bootstrap();
+  } catch (e) {
+    errEl.textContent = e.message;
+    errEl.style.display = 'block';
+  }
+}
+
+async function activateLicense() {
+  const k = document.getElementById('licKeyIn').value.trim();
+  if (!k) return;
+  try {
+    await api('/api/license/activate', { method: 'POST', body: JSON.stringify({ key: k }) });
+    bridgeStatus = await api('/api/status');
+    openSettings();
+    alert('Đã kích hoạt PocketAGY Pro!');
+  } catch (e) { alert('Lỗi kích hoạt: ' + e.message); }
+}
+
+async function saveTelegram() {
+  const bot = document.getElementById('tgBotIn').value.trim();
+  const chat = document.getElementById('tgChatIn').value.trim();
+  const payload = { telegram_chat_id: chat };
+  if (bot) payload.telegram_bot_token = bot;
+  await api('/api/settings', { method: 'POST', body: JSON.stringify(payload) });
+  alert('Đã lưu cài đặt thông báo Telegram!');
+}
+async function testTelegram() {
+  try {
+    await saveTelegram();
+    const r = await api('/api/settings/test-telegram', { method: 'POST', body: '{}' });
+    alert('Đã gửi tin thử (' + r.detail + ')');
+  } catch (e) { alert('Lỗi Telegram: ' + e.message); }
+}
+
+function openFeedbackModal() {
+  document.getElementById('fbModal').classList.add('open');
+}
+function submitBetaFeedback() {
+  const txt = (document.getElementById('fbBodyIn').value || '').trim();
+  const title = `[Feedback v8] ${txt ? txt.slice(0, 56) : 'PocketAGY Feedback'}`;
+  const body = `${txt || '(Nội dung góp ý)'}\n\n---\n- **Version:** \`${bridgeStatus.version || '8.0.0'}\`\n- **Route:** \`${routeTag()}\``;
+  window.open(`https://github.com/pocketagy/app/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`, '_blank', 'noopener');
+  document.getElementById('fbModal').classList.remove('open');
+}
+
+/* BOOTSTRAP & ADAPTIVE AUTO-HEAL SYNC */
+/* BOOTSTRAP & ADAPTIVE AUTO-HEAL SYNC */
+function jumpToSyncedPcConvo() {
+  document.getElementById('pcSyncBanner').style.display = 'none';
+  if (syncedPcConvoId) {
+    selectConvo(syncedPcConvoId);
+  }
+}
+
+async function refreshList(detectNewOnPc = false) {
+  const data = await api('/api/conversations');
+  const nextList = data.conversations || [];
+  if (detectNewOnPc && knownConvoTimes.size > 0) {
+    for (const c of nextList) {
+      const prevTs = knownConvoTimes.get(c.id);
+      const curTs = c.updateTime || '';
+      const isNewOrUpdated = (!prevTs && curTs) || (prevTs && curTs > prevTs);
+      if (isNewOrUpdated && c.id !== activeConvoId) {
+        const promptEmpty = !(document.getElementById('promptIn').value || '').trim();
+        if (!activeConvoId && !pendingOutbox.length && promptEmpty) {
+          knownConvoTimes.set(c.id, curTs);
+          allConvos = nextList;
+          renderSidebar();
+          await selectConvo(c.id);
+          return;
+        }
+        syncedPcConvoId = c.id;
+        document.getElementById('pcSyncTxt').textContent = `Mới trên PC: "${c.title || 'Đoạn chat mới'}"`;
+        document.getElementById('pcSyncBanner').style.display = 'flex';
+        break;
+      }
+    }
+  }
+  nextList.forEach(c => knownConvoTimes.set(c.id, c.updateTime || ''));
+  allConvos = nextList;
+  renderSidebar();
 }
 
 async function loadProjects() {
@@ -1503,27 +2274,91 @@ async function switchWorkspaceProject(path) {
   await api('/api/projects/switch', { method: 'POST', body: JSON.stringify({ path }) });
   wsPath = '';
   bridgeStatus = await api('/api/status');
-  if (activeTab === 'files') loadFiles();
-  if (activeTab === 'git') loadGit('');
+  renderEmptyHero();
 }
 
 async function bootstrap() {
+  if (!getToken()) {
+    openSettings();
+    return;
+  }
   try {
     bridgeStatus = await api('/api/status');
+    pollFailCount = 0;
+    setConn('', true);
+    document.getElementById('pcHostTxt').textContent = (bridgeStatus.hostname || 'PC') + ' · ' + (bridgeStatus.workspace_name || '');
+    document.getElementById('pcRouteTxt').textContent = `${routeTag()} · Mã ${bridgeStatus.pairing_code || ''}`;
     populateModels(bridgeStatus.models || []);
     await loadProjects();
-    setConn(bridgeStatus.mode + ' · v' + bridgeStatus.version, true);
-    await refreshList();
+    await refreshList(false);
     if (!activeConvoId) {
-      const preferred = allConvos.find(c => c.isCurrentProject) || allConvos[0];
+      /* Open the #1 most recently active conversation on PC across ALL open Antigravity windows! */
+      const preferred = allConvos[0];
       if (preferred) await selectConvo(preferred.id);
       else startNewSession();
     }
-  } catch (_) {}
+  } catch (e) {
+    if (!String(e && e.message || '').includes('Unauthorized')) {
+      setConn('Đang tự nối lại PC...', false);
+      setTimeout(() => bootstrap(), 2500);
+    }
+  }
 }
 
-bootstrap();
-setInterval(() => { if (activeConvoId && activeTab === 'chat') loadTranscript(activeConvoId, false).catch(()=>{}); }, 4000);
+function scheduleAdaptivePoll(delayMs = 500) {
+  clearTimeout(deltaPollTimer);
+  deltaPollTimer = setTimeout(async () => {
+    if (!document.hidden && getToken()) {
+      try {
+        if (activeConvoId) {
+          await loadTranscript(activeConvoId, false, false);
+        }
+        listPollTick = (listPollTick + 1) % 3;
+        if (listPollTick === 0 || !activeConvoId) {
+          await refreshList(true);
+        }
+        if (pollFailCount > 0) {
+          pollFailCount = 0;
+          setConn('', true);
+          if (activeConvoId) connectStream(activeConvoId);
+        }
+      } catch (e) {
+        if (!String(e && e.message || '').includes('Unauthorized')) {
+          pollFailCount += 1;
+          if (pollFailCount >= 2) setConn('Đang tự nối lại PC...', false);
+          if (pollFailCount >= 4 && window.AndroidBridge && window.AndroidBridge.autoReconnect) {
+            pollFailCount = 0;
+            window.AndroidBridge.autoReconnect();
+            return;
+          }
+        }
+      }
+    }
+    const isBusy = prevRunState === 'RUN_STATE_RUNNING' || pendingOutbox.some(x => x.status === 'sending' || x.status === 'running');
+    const idleMs = _relayMatch ? 950 : 900;
+    scheduleAdaptivePoll(pollFailCount > 0 ? 2000 : (isBusy ? 340 : idleMs));
+  }, delayMs);
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && getToken()) {
+    refreshList(true).catch(()=>{});
+    if (activeConvoId) {
+      connectStream(activeConvoId);
+      loadTranscript(activeConvoId, false, false).catch(()=>{});
+    }
+    scheduleAdaptivePoll(200);
+  }
+});
+
+window.addEventListener('online', () => {
+  if (activeConvoId && getToken()) {
+    connectStream(activeConvoId);
+    loadTranscript(activeConvoId, false, false).catch(()=>{});
+  }
+});
+
+bootstrap().then(() => scheduleAdaptivePoll(700));
 </script>
 </body>
 </html>
