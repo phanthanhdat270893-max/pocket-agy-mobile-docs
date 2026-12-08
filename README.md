@@ -1,30 +1,33 @@
-# PocketAGY v7.2 — Self-Hosted Mobile IDE for Google Antigravity
+# PocketAGY v8.0 — Claude & ChatGPT-Style Mobile Companion for Google Antigravity
 
-![PocketAGY v7.2 Showcase](assets/pocketagy_v7_cover_hero.png)
+![PocketAGY Showcase](assets/pocketagy_v7_cover_hero.png)
 
-> **Try Instantly (Zero Install):** [**Launch Interactive Mobile IDE Sandbox →**](https://phanthanhdat270893-max.github.io/pocket-agy-mobile-docs/demo.html)
+> **Try Live v8.0 UI in Browser (Zero Install):** [**https://pocketagy.github.io →**](https://pocketagy.github.io)
 >
-> **Free Wi-Fi Open Beta (`v7.2`):** [**Download `PocketAGY_v7_Free_WiFi_Beta.zip` →**](https://github.com/phanthanhdat270893-max/pocket-agy-mobile-docs/releases/tag/v7.0.0-beta)
+> **Connect to Your Running PC Anywhere (6-Digit Code):** [**https://pocketagy.github.io/connect →**](https://pocketagy.github.io/connect)
 >
-> **Pro Edition (`$24` One-Time — 4G/5G Auto-Tunnel, Tailscale Funnel, Multi-Project & Telegram Push Alerts):** [**Get PocketAGY Pro on Gumroad →**](https://datphantom.gumroad.com/l/pocket-agy-mobile)
+> **Download Unrestricted Open Beta (`v8.0.0` Desktop + Android APK — All Pro Features Unlocked Free!):** [**Download Latest Release →**](https://github.com/pocketagy/app/releases/latest)
 
 ---
 
-## Why PocketAGY?
-When running long `/goal` or multi-agent workflows on **Google Antigravity Desktop**, walking away from your desk leaves you blind. **PocketAGY** turns any iPhone (Safari PWA) or Android phone (Universal Native APK) into a **60fps self-hosted Mobile IDE** connected directly to your own PC/Mac — **zero cloud middleman, zero telemetry**.
+## What's New in `v8.0.0` (Major Overhaul)
+1. **Pure Claude & ChatGPT Mobile UI (`95%` Chat Canvas):**
+   - Redesigned from the ground up to feel as clean and effortless as **Claude Mobile** and **ChatGPT iOS**: 3-action minimal header (`☰ History & Project Switcher`, `Model Bottom-Sheet Picker`, `✎ New Chat`), rounded **Pill Composer** (`+` attachments / `@file` / quick tools, voice dictation `🎙️`, solid `↑` send), whisper-quiet collapsible **Extended Thinking** line (`✦ Executed N steps on PC ▸`), and inline **Claude-style Artifact Cards** that slide up full code viewers/editors on tap.
+2. **Zero-Tailscale, Zero-IP 6-Digit Cloud WebSocket Relay (`4G / 5G Anywhere`):**
+   - Your PC connects **outbound over port 443** to our Cloudflare Edge Durable Objects Relay. On iPhone Safari or Android, enter **only your 6-digit pairing code** — **no Tailscale install, no port-forwarding, no typing IP addresses or `:10000` ports**. Automatically switches to `1ms` local Wi-Fi LAN when at home!
+3. **Silent Windows System Tray App (No Black Console Window):**
+   - Double-click **`Start-Windows.bat`** — runs quietly in the Windows System Tray next to your clock (auto-starts on Windows login) and pops up a sleek floating **6-Digit Pairing Card** on click.
+4. **Real-Time `<0.9s` Bidirectional Multi-Window Sync (Phone ↔ PC):**
+   - Tracks **all open Antigravity Desktop windows & projects** simultaneously. Start a chat on PC and watch it appear live on your phone in `<1s`; reply from your phone and see `📱 <Title>` appear immediately at the top of your active Antigravity Desktop window on PC!
 
-### What's New in `v7.2.0`
-- **60fps Flicker-Free Chat Engine (`2.8ms` Delta Sync):** Sub-`250ms` multi-segment SSE streaming + FNV-1a slot reconciliation (`reconcileSlots`) + dual-container optimistic outbox (`pendingOutbox` — messages never blink or vanish mid-send).
-- **8x Faster Mobile Continuations:** Pre-hydrated `<RECENT_CONTEXT>` digest cuts follow-up reply latency from ~40s down to **3–5s** while keeping mobile bubbles clean.
-- **10-Second Offline QR & 6-Digit PIN Pairing (`http://127.0.0.1:8787/pair`):** Pure-Python ISO/IEC 18004 SVG QR code + 32-thread `/24` Wi-Fi auto-discovery in the Universal Android APK.
-- **5-Tab Thumb-Friendly IDE:** `Chat` (`@file` mentions, camera upload, voice dictation) · `Files` (fuzzy search + line-numbered mobile code editor) · `Git Diff` (colored unified diff + 1-tap Commit/Push/Discard) · `Terminal` (persistent PC shell) · `Artifacts` (screenshots & markdown reports).
+---
 
-![Zero-Config QR Pairing Hub](assets/pocketagy_v7_cover_pair.png)
+## 10-Second Quick Start
+1. Download [**`PocketAGY_v8_Desktop.zip`**](https://github.com/pocketagy/app/releases/latest) (or `PocketAGY_v7_Free_WiFi_Beta.zip`) and extract on Windows, macOS, or Linux.
+2. Launch **`Start-Windows.bat`** (Windows System Tray) or **`./Start-Mac-Linux.command`**.
+3. On your phone:
+   - **Android Native App:** Install [**`PocketAGY-Universal.apk` (`v8.0.0`)**](https://github.com/pocketagy/app/releases/latest/download/PocketAGY-Universal.apk) and type your **6-digit code**.
+   - **iPhone Safari / Any Browser:** Open [**`https://pocketagy.github.io/connect`**](https://pocketagy.github.io/connect) (Share → *Add to Home Screen*) and type your **6-digit code**.
 
-## Quick Start (Free Open Beta)
-1. Download [`PocketAGY_v7_Free_WiFi_Beta.zip`](https://github.com/phanthanhdat270893-max/pocket-agy-mobile-docs/releases/tag/v7.0.0-beta) and extract on your Windows, Mac, or Linux PC.
-2. Double-click **`Start-Windows.bat`** (or **`Start-Mac-Linux.command`**) from an Antigravity terminal.
-3. Scan the QR code that opens at `http://127.0.0.1:8787/pair` with your phone (or install `dist/PocketAGY-Universal.apk` on Android).
-
-## Open Beta Feedback Bounty
-Found a bug, UX friction, or architectural critique? [**Open a GitHub Issue**](https://github.com/phanthanhdat270893-max/pocket-agy-mobile-docs/issues/new?title=Feedback:) — sharpest technical critiques & bug reports receive a **free lifetime PocketAGY Pro ECDSA license**!
+## Feedback & Bug Reports
+100% of Pro 4G/5G Cloud Relay, Multi-Project & Telegram Push features are unlocked free during Open Beta. Tap **`💬`** inside the app drawer or [**open an issue here**](https://github.com/pocketagy/app/issues/new?title=Feedback+v8:)!
